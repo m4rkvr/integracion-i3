@@ -6,6 +6,9 @@ Integration») en español, con **25 visualizaciones interactivas** de sus
 teoremas y ejemplos. Los ejercicios del profesor aún no existen: esa sección
 está lista pero vacía (ver «Los ejercicios»).
 
+**En línea:** <https://integracion-i3.pages.dev> (Duna en `/duna/`); el código vive en un
+repo privado, `m4rkvr/integracion-i3`. Cómo se publicó y cómo comprobarlo: `DESPLIEGUE.md`.
+
 Réplica de `../integracion-i2/` (la del Cap. 2, en naranja) con otra piel
 —póster retro-espacial en **morado**— y hermana de `../casino-medida/`: misma
 arquitectura, solo dos secciones.

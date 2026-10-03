@@ -6,10 +6,10 @@ repo y proyecto propios.
 ## Qué es, técnicamente
 
 HTML + CSS + JS estáticos. Sin build, sin backend, sin base de datos, sin
-cuentas, sin datos de usuario. ~2,3 MB, casi todo MathJax. Las rutas son de
+cuentas, sin datos de usuario. ~2,8 MB, casi todo MathJax. Las rutas son de
 *hash* (`#/materia/1-5`), así que **no hacen falta reglas de reescritura**.
 
-`build.sh` copia a `dist/` solo `index.html css js content vendor _headers`
+`build.sh` copia a `dist/` solo `index.html css js content vendor _headers duna`
 y **falla** si se cuela algo del arnés (`pruebas/`, `*.py`, `*.command`). El
 repo puede ser privado; el sitio es público.
 
@@ -49,12 +49,45 @@ git push -u origin main
 ## 3. Actualizar
 
 ```bash
-./pruebas/probar.command    # las seis suites en verde
+./pruebas/probar.command    # las siete suites en verde
 bash build.sh               # dist/ sale bien
 git add -A && git commit -m "…" && git push
 ```
 
 Cloudflare redespliega solo con cada push a `main`.
+
+## Estado actual
+
+| | |
+|---|---|
+| Repositorio | <https://github.com/m4rkvr/integracion-i3> (privado, rama `main`) |
+| Sitio | <https://integracion-i3.pages.dev> · Duna: `/duna/` |
+| Primer despliegue | 2026-10-03, desde el commit `92ca61c` (Pages, no Worker) |
+| Verificado | los 79 archivos de `dist/` coinciden por hash con lo publicado; el arnés de pruebas, los PDF y `.git/` no se sirven; las páginas cargan en WebKit sin errores de JavaScript ni desbordes a 390 px |
+
+## Comprobar lo publicado
+
+Mira el **contenido**, no el código de estado (ver las trampas de abajo):
+
+```bash
+U=https://integracion-i3.pages.dev
+bash build.sh
+
+# 1. cada archivo de dist/ es idéntico al publicado
+(cd dist && find . -type f ! -name .DS_Store ! -name _headers ! -name index.html | sort | while read -r f; do
+  rel=${f#./}
+  [ "$(shasum -a 256 < "$rel")" = "$(curl -sS "$U/$rel" | shasum -a 256)" ] || echo "DIFIERE: $rel"
+done)
+# (index.html se sirve en / y en /duna/; _headers lo consume Cloudflare y no se publica)
+[ "$(shasum -a 256 < dist/index.html)" = "$(curl -sS "$U/" | shasum -a 256)" ] || echo "DIFIERE: /"
+[ "$(shasum -a 256 < dist/duna/index.html)" = "$(curl -sS "$U/duna/" | shasum -a 256)" ] || echo "DIFIERE: /duna/"
+
+# 2. lo que NO debe estar devuelve el cuerpo de / (Cloudflare sirve index.html donde no hay nada)
+curl -sS "$U/" > /tmp/raiz.html
+for r in pruebas/motor.py pruebas/galeria.html start.command build.sh README.md .git/config capitulo_3.pdf; do
+  curl -sS "$U/$r" | cmp -s - /tmp/raiz.html && echo "ok, no está: /$r" || echo "¡PUBLICADO!: /$r"
+done
+```
 
 ## Dos trampas al comprobar el sitio publicado
 
