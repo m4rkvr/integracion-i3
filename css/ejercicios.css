@@ -1,0 +1,191 @@
+/* ============================================================
+   ejercicios.css — el temario y las fichas de enunciado
+
+   Cada ejercicio es una ficha de póster: el número grande en violeta,
+   la procedencia en una etiqueta mono, el enunciado en crema.
+   ============================================================ */
+
+/* ------------------------------------------------------------ temario */
+
+.temario {
+  border: 1px solid var(--linea);
+  padding: 22px 26px 12px;
+  margin-bottom: 30px;
+  background: rgba(19, 14, 23, .6);
+}
+.temario-etq { color: var(--violeta); margin-bottom: 8px; }
+.temario-lista { list-style: none; margin: 0; padding: 0; }
+.temario-item {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linea-suave);
+}
+.temario-item:first-child { border-top: 0; }
+.temario-num { font-family: var(--f-display); font-size: 24px; line-height: 1.1; color: var(--violeta); }
+.temario-num:hover { color: var(--lavanda); }
+.temario-txt { min-width: 0; }
+.temario-tit { font-size: 17px; }
+.temario-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; }
+
+/* ------------------------------------------------------------ temas */
+
+.tema { padding-top: 40px; }
+.tema-cab {
+  display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px;
+  align-items: start;
+  padding-bottom: 20px; margin-bottom: 20px;
+  border-bottom: var(--filete) solid var(--linea);
+}
+.tema-id {
+  font-family: var(--f-display); font-size: 64px; line-height: .9;
+  color: var(--tinta); background: var(--violeta);
+  text-align: center; padding: 14px 0 10px;
+}
+.tema-tit { margin: 6px 0 12px; font-size: 22px; line-height: 1.3; }
+.tema-materia { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.tema-materia .etq { margin-right: 4px; }
+
+/* minmax(0, 1fr) y no la columna automática: con `auto` la columna crecía
+   hasta la fórmula más ancha y en un móvil la página se iba a 700–900 px. */
+.tema-ejercicios { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+/* ------------------------------------------------------------ ficha */
+
+.ej {
+  background: var(--noche-2);
+  border: 1px solid var(--linea-suave);
+  padding: 20px 24px 20px;
+}
+.ej-cab { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 14px; }
+.ej-num {
+  font-family: var(--f-display); font-size: 44px; line-height: .9;
+  color: var(--violeta); min-width: 64px;
+}
+.ej-num:hover { color: var(--lavanda); }
+.ej-cab-txt { flex: 1; min-width: 0; }
+.ej-tit { margin: 2px 0 6px; font-size: 20px; line-height: 1.25; color: var(--crema); }
+.ej-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.ej-fuente { color: var(--crema-2); }
+.ej-puntos { color: var(--tinta); background: var(--lavanda); padding: 1px 7px; }
+
+.ej-enunciado { font-size: 17px; }
+
+.ej-pista { margin-top: 14px; border-top: 1px solid var(--linea-suave); padding-top: 12px; }
+.ej-pista-cuerpo { margin-top: 10px; padding-left: 22px; color: var(--crema-2); }
+
+.ej-usa {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-top: 16px; padding-top: 12px;
+  border-top: 1px solid var(--linea-suave);
+}
+.ej-usa-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ------------------------------------------------------------ desarrollo
+
+   El desarrollo por partes (views/desarrollo.js). No es del libro ni del
+   profesor: va entero en el azul de las notas de estudio, como manda
+   tokens.css. Plegado por defecto, al pie de la ficha.                */
+
+.des { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea-suave); }
+.des-sum {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  cursor: pointer; list-style: none;
+}
+.des-sum::-webkit-details-marker { display: none; }
+.des-sum .b-demo-flecha { color: var(--azul-claro); }
+.des-sum-etq { color: var(--azul-claro); }
+.des-sum:hover .des-sum-etq { color: var(--crema); }
+.des-sum-n { font-family: var(--f-mono); font-size: 11px; color: var(--crema-3); }
+
+.des-cuerpo {
+  margin-top: 14px;
+  padding: 14px 18px 18px;
+  border-left: 3px solid var(--azul);
+  background: rgba(58, 126, 168, .08);
+}
+.des-aviso { margin: 0 0 14px; font-size: 13.5px; color: var(--azul-claro); }
+.des-idea, .des-cierre { font-size: 16px; }
+.des-idea .etq, .des-cierre .etq { display: block; margin-bottom: 4px; color: var(--azul-claro); }
+.des-cierre { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(142, 199, 234, .3); }
+
+.des-cuerpo p { margin: 0 0 .65em; }
+.des-cuerpo p:last-child { margin-bottom: 0; }
+.des-cuerpo strong { color: var(--crema); font-weight: 600; }
+.des-cuerpo a.xref { color: var(--azul-claro); border-bottom-color: rgba(142, 199, 234, .45); }
+.des-cuerpo ul:not(.des-herr-lista) { list-style: none; padding: 0; margin: .4em 0 .7em; }
+.des-cuerpo ul:not(.des-herr-lista) > li { position: relative; padding-left: 22px; margin: .3em 0; }
+.des-cuerpo ul:not(.des-herr-lista) > li::before {
+  content: ''; position: absolute; left: 2px; top: .8em;
+  width: 10px; height: 1.5px; background: var(--azul-claro);
+}
+
+/* Una parte: su etiqueta, el título y la pregunta. */
+.des-parte { margin-top: 24px; padding-top: 18px; border-top: 1px dashed rgba(142, 199, 234, .3); }
+.des-parte-cab { display: flex; gap: 14px; align-items: flex-start; }
+.des-et {
+  flex: none; min-width: 42px; padding: 7px 8px 5px;
+  font-family: var(--f-display); font-size: 20px; line-height: 1; text-align: center;
+  color: var(--noche); background: var(--azul-claro);
+}
+.des-parte-txt { flex: 1; min-width: 0; }
+.des-parte-tit { margin: 2px 0 6px; font-size: 18px; line-height: 1.3; color: var(--crema); }
+.des-pregunta { font-size: 16px; color: var(--crema); }
+
+/* El mini resumen: qué teoremas y qué hechos se usan. */
+.des-herr {
+  margin-top: 14px; padding: 10px 14px 12px;
+  background: rgba(13, 10, 15, .55);
+  border: 1px solid rgba(142, 199, 234, .25);
+}
+.des-herr-etq { margin-bottom: 8px; color: var(--azul-claro); }
+.des-herr-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.des-herr-item {
+  display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+  gap: 4px 14px; align-items: start;
+}
+.des-herr-item .chip { justify-self: start; }
+.des-herr-nombre {
+  padding: 4px 0;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; line-height: 1.35;
+  color: var(--crema);
+}
+.des-herr-txt { font-size: 15px; color: var(--crema-2); }
+
+/* Los pasos: numerados como las demostraciones, pero en azul. */
+.des-pasos { list-style: none; counter-reset: paso; margin: 16px 0 0; padding: 0; }
+.des-pasos > li {
+  counter-increment: paso; position: relative;
+  padding: 0 0 14px 44px; color: var(--crema);
+}
+.des-pasos > li::before {
+  content: counter(paso, decimal-leading-zero);
+  position: absolute; left: 0; top: 2px;
+  font-family: var(--f-mono); font-size: 12px; color: var(--azul-claro);
+  border: 1px solid rgba(142, 199, 234, .5); padding: 0 5px;
+}
+.des-pasos > li:last-child { padding-bottom: 0; }
+.des-nota {
+  margin-top: 14px; padding: 10px 14px;
+  border-left: 2px dashed var(--azul);
+  font-size: 15px; color: var(--crema-2);
+}
+
+/* ------------------------------------------------------------ móvil */
+
+@media (max-width: 880px) {
+  .temario { padding: 16px 16px 8px; }
+  .temario-item { grid-template-columns: 48px minmax(0, 1fr); }
+  .tema-cab { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+  .tema-id { font-size: 40px; padding: 10px 0 6px; }
+  .ej { padding: 16px 16px 18px; }
+  .ej-cab { gap: 12px; }
+  .ej-num { font-size: 34px; min-width: 46px; }
+  .des-cuerpo { padding: 12px 12px 14px; }
+  .des-parte-cab { gap: 10px; }
+  .des-et { min-width: 34px; font-size: 17px; }
+  .des-herr-item { grid-template-columns: minmax(0, 1fr); }
+  .des-pasos > li { padding-left: 38px; }
+}
+
+/* Un tema sin ejercicios todavía (el profesor aún no los publica). */
+.tema-vacio { color: var(--crema-2); border: 1px dashed var(--linea-suave); padding: 18px 20px; margin: 0; }

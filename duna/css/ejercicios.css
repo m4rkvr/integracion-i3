@@ -1,0 +1,195 @@
+/* ============================================================
+   ejercicios.css — los campamentos y las fichas de ejercicio
+   ============================================================ */
+
+.ex { max-width: 1200px; margin: 0 auto; padding: calc(var(--hud) + 26px) 26px 90px; }
+
+.ex-cab {
+  max-width: 780px; padding: 20px 24px;
+  background: linear-gradient(90deg, rgba(10, 7, 13, 0.8), rgba(10, 7, 13, 0.35));
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  border-left: 2px solid var(--arena);
+}
+.ex-titulo {
+  margin: 6px 0 8px;
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(28px, 4.4vw, 56px); line-height: 1.05;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--violeta);
+}
+.ex-bajada { margin: 0; color: var(--crema-2); font-size: 16px; }
+
+/* ------------------------------------------------------------ pestañas */
+
+.ex-pestanas {
+  position: sticky; top: var(--hud); z-index: 6;
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  margin-top: 24px;
+  background: rgba(10, 7, 13, 0.86);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linea-suave);
+}
+.ex-pestanas::-webkit-scrollbar { display: none; }
+.ex-pestana {
+  flex: 1 0 auto;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px;
+  padding: 14px 16px 12px; text-align: left;
+  background: transparent; border: 0; cursor: pointer;
+  color: var(--crema-2); font-family: var(--f-texto);
+  transition: color 0.25s, background 0.25s;
+}
+.ex-pestana:hover { color: var(--crema); background: rgba(157, 108, 240, 0.06); }
+.ex-pestana-id { font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; color: var(--crema-3); transition: color 0.25s; }
+.ex-pestana-txt { font-size: 14px; white-space: nowrap; }
+.ex-pestana-n { font-family: var(--f-mono); font-size: 11px; color: var(--crema-3); border: 1px solid var(--linea-suave); padding: 0 6px; }
+.ex-pestana[aria-selected="true"] { color: var(--crema); }
+.ex-pestana[aria-selected="true"] .ex-pestana-id { color: var(--violeta); }
+.ex-indicador {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--violeta), var(--lavanda));
+  box-shadow: 0 0 14px rgba(157, 108, 240, 0.7);
+  transition: transform 0.5s var(--curva), width 0.5s var(--curva);
+}
+
+/* ------------------------------------------------------------ escenario */
+
+.ex-escenario { position: relative; margin-top: 22px; min-height: 60vh; }
+.ex-tema.sale-izq { animation: saleIzq 0.22s ease-in forwards; }
+.ex-tema.sale-der { animation: saleDer 0.22s ease-in forwards; }
+.ex-tema.entra-der { animation: entraDer 0.5s var(--curva); }
+.ex-tema.entra-izq { animation: entraIzq 0.5s var(--curva); }
+@keyframes saleIzq { to { opacity: 0; transform: translateX(-40px); filter: blur(6px); } }
+@keyframes saleDer { to { opacity: 0; transform: translateX(40px); filter: blur(6px); } }
+@keyframes entraDer { from { opacity: 0; transform: translateX(50px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes entraIzq { from { opacity: 0; transform: translateX(-50px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+.ex-tema-cab {
+  padding: 18px 22px;
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid var(--linea-suave);
+}
+.ex-tema-cab .etq { color: var(--arena); }
+.ex-tema-tit { margin: 6px 0 12px; font-size: 21px; line-height: 1.35; }
+.ex-tema-leer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ex-tema-leer .etq { margin-right: 4px; color: var(--crema-3); }
+
+.ex-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr)); gap: 18px; margin-top: 18px; }
+
+/* ------------------------------------------------------------ la ficha de un ejercicio (también en el cajón) */
+
+.exf {
+  position: relative;
+  padding: 20px 22px 18px;
+  background: var(--panel-2);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid var(--linea-suave);
+  transition: border-color 0.25s, transform 0.3s var(--curva);
+}
+.exf::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--violeta), var(--arena) 60%, transparent);
+}
+.ex .exf:hover { border-color: var(--linea-arena); transform: translateY(-2px); }
+.exf-cab { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+.exf-num { font-family: var(--f-display); font-weight: 700; font-size: 38px; line-height: 0.95; color: var(--violeta); min-width: 62px; }
+.exf-num:hover { color: var(--lavanda); }
+.exf-cab-txt { flex: 1; min-width: 0; }
+.exf-tit { margin: 2px 0 6px; font-size: 19px; line-height: 1.25; color: var(--crema); }
+.exf-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.exf-tema { color: var(--arena); }
+.exf-puntos { color: var(--tinta); background: var(--lavanda); padding: 1px 7px; }
+.exf-enunciado { font-size: 16.5px; }
+.exf-enunciado p { margin: 0 0 0.7em; }
+.exf-enunciado p:last-child { margin-bottom: 0; }
+.exf-enunciado ul { list-style: none; padding: 0; margin: 0.5em 0; }
+.exf-enunciado ul li { position: relative; padding-left: 22px; margin: 0.35em 0; }
+.exf-enunciado ul li::before { content: ''; position: absolute; left: 3px; top: 0.78em; width: 9px; height: 1.5px; background: var(--arena); }
+.exf-pista { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--linea-suave); }
+.exf-pista summary { cursor: pointer; list-style: none; }
+.exf-pista summary::-webkit-details-marker { display: none; }
+.exf-pista summary .etq::before { content: '▸ '; color: var(--violeta); }
+.exf-pista[open] summary .etq::before { content: '▾ '; }
+.exf-pista-cuerpo { margin-top: 8px; padding-left: 18px; color: var(--crema-2); }
+.exf-pista-cuerpo p { margin: 0; }
+.exf-usa { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea-suave); }
+.exf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ------------------------------------------------------------ el desarrollo (views/desarrollo.js, compartido)
+
+   No es del libro ni del profesor: va en el azul, el único frío. Al
+   abrirlo, la tarjeta ocupa toda la fila de la rejilla para que el
+   desarrollo se lea a lo ancho y no deje un hueco al lado.            */
+
+.ex-rejilla > .exf:has(> .des[open]) { grid-column: 1 / -1; }
+
+.des { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea-suave); }
+.des-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; cursor: pointer; list-style: none; }
+.des-sum::-webkit-details-marker { display: none; }
+.des-sum .b-demo-flecha { color: var(--azul-claro); }
+.des-sum-etq { color: var(--azul-claro); }
+.des-sum:hover .des-sum-etq { color: var(--crema); }
+.des-sum-n { font-family: var(--f-mono); font-size: 11px; color: var(--crema-3); }
+
+.des-cuerpo { margin-top: 14px; padding: 14px 18px 18px; border-left: 3px solid var(--azul); background: rgba(58, 126, 168, 0.12); }
+.des-aviso { margin: 0 0 14px; font-size: 13.5px; color: var(--azul-claro); }
+.des-idea, .des-cierre { font-size: 16px; }
+.des-idea .etq, .des-cierre .etq { display: block; margin-bottom: 4px; color: var(--azul-claro); }
+.des-cierre { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(147, 204, 240, 0.3); }
+
+.des-cuerpo p { margin: 0 0 0.65em; }
+.des-cuerpo p:last-child { margin-bottom: 0; }
+.des-cuerpo strong { color: var(--crema); font-weight: 600; }
+.des-cuerpo a.xref { color: var(--azul-claro); border-bottom-color: rgba(147, 204, 240, 0.45); }
+/* Tres clases: el cajón pone viñetas y sangría a toda lista de su cuerpo. */
+.des .des-cuerpo ul:not(.des-herr-lista) { list-style: none; padding: 0; margin: 0.4em 0 0.7em; }
+.des .des-cuerpo ul:not(.des-herr-lista) > li { position: relative; padding-left: 22px; margin: 0.3em 0; }
+.des .des-cuerpo ul:not(.des-herr-lista) > li::before { content: ''; position: absolute; left: 3px; top: 0.78em; width: 9px; height: 1.5px; background: var(--azul-claro); }
+
+.des-parte { margin-top: 24px; padding-top: 18px; border-top: 1px dashed rgba(147, 204, 240, 0.3); }
+.des-parte-cab { display: flex; gap: 14px; align-items: flex-start; }
+.des-et {
+  flex: none; min-width: 42px; padding: 8px 8px 6px;
+  font-family: var(--f-display); font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: 0.04em; text-align: center;
+  color: var(--noche); background: var(--azul-claro);
+}
+.des-parte-txt { flex: 1; min-width: 0; }
+.des-parte-tit { margin: 2px 0 6px; font-size: 18px; line-height: 1.3; color: var(--crema); }
+.des-pregunta { font-size: 16px; color: var(--crema); }
+
+.des-herr { margin-top: 14px; padding: 10px 14px 12px; background: rgba(10, 7, 13, 0.6); border: 1px solid rgba(147, 204, 240, 0.25); }
+.des-herr-etq { margin-bottom: 8px; color: var(--azul-claro); }
+.des .des-herr-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.des .des-herr-lista > li { padding-left: 0; margin: 0; }
+.des .des-herr-lista > li::before { content: none; }
+.des-herr-item { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+.des-herr-item .chip { justify-self: start; }
+.des-herr-nombre { padding: 4px 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.35; color: var(--crema); }
+.des-herr-txt { font-size: 15px; color: var(--crema-2); }
+
+.des .des-cuerpo .des-pasos { list-style: none; counter-reset: paso; margin: 16px 0 0; padding: 0; }
+.des-pasos > li { counter-increment: paso; position: relative; padding: 0 0 14px 46px; color: var(--crema); }
+.des-pasos > li::before {
+  content: counter(paso, decimal-leading-zero);
+  position: absolute; left: 0; top: 2px;
+  font-family: var(--f-mono); font-size: 12px; color: var(--azul-claro);
+  border: 1px solid rgba(147, 204, 240, 0.5); padding: 0 5px;
+}
+.des-pasos > li:last-child { padding-bottom: 0; }
+.des-nota { margin-top: 14px; padding: 10px 14px; border-left: 2px dashed var(--azul); font-size: 15px; color: var(--crema-2); }
+
+@media (max-width: 760px) {
+  .ex { padding: calc(var(--hud) + 16px) 14px 70px; }
+  /* Syncopate es muy ancha: «CAMPAMENTOS» no cabía en 390 px con el tracking de escritorio. */
+  .ex-titulo { font-size: clamp(22px, 7.2vw, 34px); letter-spacing: 0.06em; }
+  .ex-cab { padding: 16px; }
+  .ex-pestana { padding: 12px 12px 10px; }
+  .exf { padding: 16px 16px 14px; }
+  .exf-num { font-size: 30px; min-width: 48px; }
+  .des-cuerpo { padding: 12px 12px 14px; }
+  .des-parte-cab { gap: 10px; }
+  .des-herr-item { grid-template-columns: minmax(0, 1fr); }
+  .des-pasos > li { padding-left: 40px; }
+}
+
+/* Un tema sin ejercicios todavía (el profesor aún no los publica). */
+.ex-vacio { color: var(--crema-2); border: 1px dashed var(--linea-arena); padding: 18px 20px; margin: 0; grid-column: 1 / -1; }

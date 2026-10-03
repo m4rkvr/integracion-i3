@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de figuras (solo para revisar; no se publica)</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/materia.css">
+<link rel="stylesheet" href="../css/figuras.css">
+<style>
+  body { padding: 18px; background: var(--noche); }
+  #gal { margin: 0 auto; }
+  #gal > .b-fig { margin: 0 0 26px; }
+  .nom { font-family: var(--f-mono); font-size: 12px; color: var(--crema-3); margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<!--
+  Revisión visual de las figuras de js/viz/ sin pasar por la app.
+    galeria.html                     todas, en su estado inicial
+    galeria.html?f=maximal           una
+    galeria.html?f=maximal&w=360     una, en una columna de 360 px
+    galeria.html?f=maximal&e=[{"alfa":0.5},{"alfa":2}]   la misma en varios estados
+  Con ?ya montan todas de golpe y NO se reproducen solas.
+-->
+<div id="gal"></div>
+<script type="module">
+import { FIGURAS } from '../js/viz/figuras.js';
+import { montar } from '../js/viz/motor.js';
+
+const q = new URLSearchParams(location.search);
+const gal = document.getElementById('gal');
+const w = Number(q.get('w')) || 0;
+if (w) gal.style.maxWidth = w + 'px'; else gal.style.maxWidth = '760px';
+const nombres = q.get('f') ? q.get('f').split(',') : Object.keys(FIGURAS);
+const estados = q.get('e') ? JSON.parse(q.get('e')) : [{}];
+window.__montadas = [];
+for (const nombre of nombres) {
+  const def = FIGURAS[nombre];
+  if (!def) { gal.insertAdjacentHTML('beforeend', `<p class="nom">¿${nombre}? no existe</p>`); continue; }
+  for (const est of estados) {
+    const fig = document.createElement('figure');
+    fig.className = 'b-estudio b-fig tono-visual';
+    fig.innerHTML = `<p class="nom">${nombre} ${JSON.stringify(est)}</p><div class="fg-escena"></div>`;
+    gal.appendChild(fig);
+    const m = montar(fig.querySelector('.fg-escena'), def, { estado: est });
+    window.__montadas.push(m);
+  }
+}
+</script>
+</body>
+</html>

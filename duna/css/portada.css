@@ -1,0 +1,105 @@
+/* ============================================================
+   portada.css — el desierto a pantalla completa y el título de arena
+   ============================================================ */
+
+.po {
+  position: relative;
+  min-height: 100vh;
+  display: grid; place-items: start center;
+  /* Arriba y no centrado: el tercio de abajo es de las dunas. */
+  padding: max(calc(var(--hud) + 36px), 12vh) 20px 80px;
+  text-align: center;
+}
+
+.po-marco { width: min(1100px, 100%); }
+
+.po-curso { color: var(--arena-clara); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+
+.po-titulo-caja { position: relative; margin: 18px 0 8px; }
+
+.po-titulo {
+  margin: 0;
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(40px, 9.5vw, 150px);
+  line-height: 1.12;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violeta);
+  text-shadow: 0 0 40px rgba(157, 108, 240, 0.35);
+  transition: color 0.8s ease, text-shadow 0.8s ease;
+}
+/* Cuando la arena está lista, el <h1> queda como un fantasma debajo:
+   marca dónde van a caer los granos. */
+.po-titulo.arenoso { color: rgba(157, 108, 240, 0.07); text-shadow: none; }
+
+.po-arena {
+  position: absolute; inset: 0; margin: auto;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0; transition: opacity 0.4s ease;
+  filter: drop-shadow(0 0 14px rgba(157, 108, 240, 0.35));
+}
+.po-arena.activo { opacity: 1; }
+
+.po-sub { color: var(--crema); letter-spacing: 0.42em; margin: 6px 0 18px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7); }
+.po-sub span { color: var(--violeta); margin: 0 0.6em; }
+
+.po-bajada {
+  max-width: 600px; margin: 0 auto;
+  font-size: 18px; color: var(--crema);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+}
+
+.po-acciones { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 34px; }
+
+.po-entrar {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 18px;
+  padding: 18px 40px 18px 46px;
+  font-family: var(--f-display); font-weight: 700; font-size: 15px;
+  letter-spacing: 0.45em; text-transform: uppercase;
+  color: var(--crema);
+  background: rgba(15, 8, 20, 0.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: var(--filete) solid var(--arena);
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s, border-color 0.3s, transform 0.3s var(--curva);
+}
+/* Un brillo de arena que cruza el botón cada pocos segundos. */
+.po-entrar::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(209, 144, 240, 0.35), transparent);
+  transform: skewX(-18deg);
+  animation: brillo 4.2s ease-in-out infinite;
+}
+.po-entrar:hover { background: var(--violeta); color: var(--tinta); border-color: var(--violeta); transform: translateY(-2px); }
+.po-entrar-txt, .po-entrar-nota { position: relative; z-index: 1; }   /* por encima del brillo */
+.po-entrar-nota {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid currentColor; letter-spacing: 0; font-family: var(--f-texto); font-size: 15px;
+}
+@keyframes brillo { 0%, 55% { left: -40%; } 100% { left: 120%; } }
+
+.po-directo, .po-aviso {
+  display: inline-block; padding: 4px 12px;
+  background: rgba(10, 7, 13, 0.5);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.po-directo { font-size: 15px; color: var(--crema); }
+.po-directo:hover { color: var(--arena-clara); }
+.po-aviso { margin: 18px 0 0; font-size: 13px; color: var(--crema-2); }
+
+.po-pie {
+  position: absolute; left: 0; right: 0; bottom: 22px;
+  display: flex; justify-content: center; gap: 16px;
+  color: var(--crema-2); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+.po-pie a { color: var(--crema-2); }
+.po-pie a:hover { color: var(--arena-clara); }
+
+@media (max-width: 760px) {
+  .po-titulo { letter-spacing: 0.08em; }
+  .po-entrar { padding: 16px 26px 16px 32px; letter-spacing: 0.3em; }
+  .po-pie { flex-wrap: wrap; gap: 8px 12px; bottom: 14px; padding: 0 16px; }
+}

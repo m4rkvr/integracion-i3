@@ -1,0 +1,14 @@
+// Red de seguridad, no la configuración principal.
+//
+// Este sitio se publica con Cloudflare PAGES (ver DESPLIEGUE.md), que ignora
+// este archivo. Existe porque el panel de Cloudflare crea por defecto un
+// WORKER, cuyo `npx wrangler deploy` publicó una vez la raíz entera del repo,
+// .git/ incluido. Con esto, si vuelve a desplegarse como Worker, solo sale
+// dist/ — lo que deja build.sh, sin el arnés ni el historial.
+{
+  "name": "integracion-i3",
+  "compatibility_date": "2026-09-25",
+  "assets": {
+    "directory": "./dist"
+  }
+}

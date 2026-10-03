@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Permisos de Claude Code, propios de esta máquina
+.claude/settings.local.json
+
+# vendor/ SÍ se versiona: MathJax y las fuentes van dentro a propósito,
+# para que la página no dependa de ningún CDN.
+
+# Empaquetados que generan las pruebas al vuelo
+pruebas/bundle*.js
+
+# Lo que genera build.sh: se reconstruye en cada despliegue
+dist/
+
+# Los PDF del libro y del curso no se suben (viven en ../i3/), ni el de
+# los desarrollos que genera imprimir/desarrollos.py (con su .tex de --tex)
+*.pdf
+I3_desarrollos.tex
+
+# El binario de la herramienta de captura
+pruebas/captura
