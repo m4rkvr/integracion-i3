@@ -23,6 +23,7 @@ import { variacion, bvOscilante, jordan, poligonales, tvariacion } from './varia
 import { cantor, ac, saltos, cantorCurva } from './cantor.js';
 import { solNaciente, dini, tfc } from './derivadas.js';
 import { minkowski, rectangulos, isoperimetrica } from './curvas.js';
+import { stieltjes } from './stieltjes.js';
 
 export const FIGURAS = {
   promedios,
@@ -49,7 +50,8 @@ export const FIGURAS = {
   tfc,
   minkowski,
   rectangulos,
-  isoperimetrica
+  isoperimetrica,
+  stieltjes
 };
 
 export function figuraHTML(b) {

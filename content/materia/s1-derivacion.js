@@ -209,7 +209,9 @@ $$\lim_{\substack{m(B)\to0\\ x\in B}}\frac1{m(B)}\int_B|f(y) - f(x)|\,dy = 0.$$`
           r`Para cada racional $r$, el [[teo-1.4|teorema 1.4]] aplicado a $|f(y) - r|$ da un conjunto $E_r$ de medida cero tal que
 $$\lim_{\substack{m(B)\to0\\ x\in B}}\frac1{m(B)}\int_B|f(y) - r|\,dy = |f(x) - r|\quad\text{si }x\notin E_r.$$`,
           r`Sea $E = \bigcup_{r\in\mathbb Q}E_r$, con $m(E) = 0$. Sea $x\notin E$ con $f(x)$ finito, y $\varepsilon>0$. Hay un racional $r$ con $|f(x) - r|<\varepsilon$.`,
-          r`Como $\frac1{m(B)}\int_B|f(y) - f(x)|\,dy\le\frac1{m(B)}\int_B|f(y) - r|\,dy + |f(x) - r|$, tomando $\limsup$ resulta
+          r`Como
+$$\frac1{m(B)}\int_B|f(y) - f(x)|\,dy\le\frac1{m(B)}\int_B|f(y) - r|\,dy + |f(x) - r|,$$
+tomando $\limsup$ resulta
 $$\limsup_{\substack{m(B)\to0\\ x\in B}}\frac1{m(B)}\int_B|f(y) - f(x)|\,dy\le2\varepsilon.$$
 Como $\varepsilon$ es arbitrario, $x$ está en el conjunto de Lebesgue.`
         ],

@@ -6,7 +6,7 @@ repo y proyecto propios.
 ## Qué es, técnicamente
 
 HTML + CSS + JS estáticos. Sin build, sin backend, sin base de datos, sin
-cuentas, sin datos de usuario. ~2,8 MB, casi todo MathJax. Las rutas son de
+cuentas, sin datos de usuario. ~3,1 MB, casi todo MathJax. Las rutas son de
 *hash* (`#/materia/1-5`), así que **no hacen falta reglas de reescritura**.
 
 `build.sh` copia a `dist/` solo `index.html css js content vendor _headers duna`

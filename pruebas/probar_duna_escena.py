@@ -19,7 +19,7 @@ números:
     nada está formado y al cabo de unos segundos casi todo;
   · tormenta: tapa la pantalla ENTERA en el pico (ahí se cambia la vista) y
     en ningún otro momento, y el frente y la cola avanzan sin retroceder;
-  · mapa: a 390, 768, 1280 y 1920 px de ancho, los 12 hitos en orden y sin
+  · mapa: a 390, 768, 1280 y 1920 px de ancho, los hitos (uno por parte) en orden y sin
     solaparse, ninguna etiqueta fuera del lienzo, encima de otra o ENCIMA DE
     LA RUTA, y los campamentos sin pisar nada;
   · el desierto pinta su primer fotograma síncrono, se apunta al bucle una
@@ -164,11 +164,13 @@ function puntosRuta(d) {
   }
   return sal;
 }
+/* Un hito por parte de la materia y un campamento por tema: salen del contenido. */
+var NPARTES = __mod_content_index_js.PARTES.length, NTEMAS = __mod_content_temario_js.TEMAS.length;
 [390, 768, 1280, 1920].forEach(function (ancho) {
   var T = MA.trazado(ancho), n = 'mapa ' + ancho + 'px';
-  chk(T.hitos.length === 12, n + ': ' + T.hitos.length + ' hitos');
-  chk(T.campamentos.length === 4, n + ': ' + T.campamentos.length + ' campamentos');
-  chk(/^M/.test(T.ruta) && (T.ruta.match(/C/g) || []).length === 13, n + ': la ruta no pasa por los 12 hitos');
+  chk(T.hitos.length === NPARTES, n + ': ' + T.hitos.length + ' hitos para ' + NPARTES + ' partes');
+  chk(T.campamentos.length === NTEMAS, n + ': ' + T.campamentos.length + ' campamentos para ' + NTEMAS + ' temas');
+  chk(/^M/.test(T.ruta) && (T.ruta.match(/C/g) || []).length === NPARTES + 1, n + ': la ruta no pasa por los ' + NPARTES + ' hitos');
   T.hitos.forEach(function (h, i) {
     chk(h.x > 10 && h.x < T.W - 10 && h.y > 10 && h.y < T.H - 10, n + ': el hito ' + h.num + ' cae fuera');
     if (i) {

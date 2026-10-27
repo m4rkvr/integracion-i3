@@ -51,10 +51,15 @@ function parteHTML(p) {
 
 /** El desarrollo del ejercicio `e`, o '' si no tiene. */
 export function desarrolloHTML(e) {
-  const d = desarrollo(e.n);
+  return desarrolloDeHTML(desarrollo(e.n), e.n);
+}
+
+/** Un desarrollo cualquiera (`d`, con la forma de content/desarrollos.js),
+    con id «des-<clave>». Lo usan también las pruebas pasadas. */
+export function desarrolloDeHTML(d, clave) {
   if (!d) return '';
   const n = d.partes.length;
-  return `<details class="des" id="des-${e.n}">
+  return `<details class="des" id="des-${clave}">
     <summary class="des-sum">
       <span class="b-demo-flecha" aria-hidden="true">▸</span>
       <span class="etq des-sum-etq">Desarrollo</span>

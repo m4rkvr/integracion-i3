@@ -4,7 +4,8 @@
    Uno por sección, en negro sobre el panel violeta: el embudo en rejilla
    del primer póster (§1, las integrales que convergen), una órbita (§2,
    las traslaciones que se acercan), la rejilla producto con un corte
-   (§3, Fubini) y líneas de flujo en un círculo (§4, Fourier).
+   (§3, Fubini), líneas de flujo en un círculo (§4, Fourier) y una
+   escalera de Lebesgue–Stieltjes con sus intervalos (a, b] (§5, Cap. 6).
 
    Son funciones puras que devuelven una cadena SVG: se pueden probar sin
    DOM, y son decorativas (aria-hidden) — nada del contenido depende de
@@ -87,7 +88,35 @@ function ondas() {
   return svg(s);
 }
 
-export const DIBUJOS = { embudo, orbita, rejilla, ondas };
+/* §5 — una escalera de Lebesgue–Stieltjes: F creciente, continua por la
+   derecha (punto lleno arriba, hueco abajo en cada salto), y bajo el eje
+   los intervalos (a, b] que la cubren, con sus extremos. */
+function escalera() {
+  let s = '<path d="M14 136 H190 M14 136 V6" stroke-width="1.6"/>';
+  // Tramos continuos crecientes entre saltos: [x0, x1] de y0 a y1.
+  const tramos = [[14, 58, 124, 108], [58, 104, 84, 70], [104, 146, 56, 44], [146, 186, 26, 16]];
+  for (const [x0, x1, y0, y1] of tramos) {
+    const pts = [];
+    for (let k = 0; k <= 12; k++) {
+      const t = k / 12;
+      pts.push(`${f1(x0 + (x1 - x0) * t)},${f1(y0 + (y1 - y0) * (t * t * (3 - 2 * t)))}`);
+    }
+    s += `<polyline points="${pts.join(' ')}" stroke-width="1.6"/>`;
+  }
+  // Los saltos: punteado vertical, hueco abajo (el límite por la izquierda) y lleno arriba.
+  for (const [x, ya, yb] of [[58, 108, 84], [104, 70, 56], [146, 44, 26]]) {
+    s += `<path d="M${x} ${ya} V${yb}" stroke-dasharray="2 3"/>`;
+    s += `<circle cx="${x}" cy="${ya}" r="2.6"/><circle cx="${x}" cy="${yb}" r="2.6" fill="currentColor"/>`;
+  }
+  // Intervalos semiabiertos (a, b] bajo el eje.
+  for (const [a, b, y] of [[24, 66, 144], [62, 120, 148], [112, 178, 144]]) {
+    s += `<path d="M${a} ${y} H${b}" stroke-width="1.2"/>`;
+    s += `<path d="M${a + 3} ${y - 3} Q${a} ${y} ${a + 3} ${y + 3}"/><path d="M${b - 2} ${y - 3} V${y + 3}"/>`;
+  }
+  return svg(s);
+}
+
+export const DIBUJOS = { embudo, orbita, rejilla, ondas, escalera };
 
 export function dibujo(nombre) {
   const fn = DIBUJOS[nombre];

@@ -390,6 +390,8 @@ body.en-portada #view { padding: 0; }
 .po-puerta-tit { font-family: var(--f-display); font-size: 30px; line-height: 1; }
 .po-puerta-sub { font-size: 14px; color: var(--crema-2); line-height: 1.4; }
 .po-puerta-flecha { font-family: var(--f-mono); font-size: 13px; margin-top: auto; }
+/* La quinta puerta, el Anki, cruza las dos columnas. */
+.po-puerta-ancha { grid-column: 1 / -1; }
 
 .po-barras {
   display: flex; align-items: center; gap: 14px;
@@ -420,7 +422,11 @@ body.en-portada #view { padding: 0; }
   body.en-portada .hud-boton { display: none; }
   #hud { padding: 0 16px; gap: 10px; }
   .hud-marca-txt { display: none; }
-  .hud-pestanas a { padding: 7px 9px; letter-spacing: .1em; font-size: 11px; }
+  /* Cinco pestañas no caben en un teléfono: la tira se desplaza de lado
+     en vez de ensanchar la página (todas están también en el menú). */
+  .hud-pestanas { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .hud-pestanas::-webkit-scrollbar { display: none; }
+  .hud-pestanas a { flex: none; white-space: nowrap; padding: 7px 9px; letter-spacing: .1em; font-size: 11px; }
   .hud-duna { padding: 7px 8px; letter-spacing: .08em; font-size: 11px; }
 
   #sidebar {

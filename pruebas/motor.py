@@ -187,7 +187,12 @@ def bundle(sonda, globales, entrada=ENTRADA, entorno=''):
     `entorno`: JS que se ejecuta DESPUÉS del DOM de mentira y ANTES de los
     módulos — para ampliar el DOM (canvas, IntersectionObserver…) o
     gobernar el reloj."""
-    partes = [ENTORNO, entorno] + [envolver(r) for r in orden(entrada)]
+    # Los módulos que la sonda pide y la app no importa (content/formulario.js,
+    # que solo usa el PDF) entran también, con sus dependencias.
+    modulos = orden(entrada)
+    for ruta in globales:
+        modulos += [m for m in orden(ruta) if m not in modulos]
+    partes = [ENTORNO, entorno] + [envolver(r) for r in modulos]
     for ruta, nombres in globales.items():
         for n in nombres:
             partes.append(f'var {n} = {clave(ruta)}.{n};')

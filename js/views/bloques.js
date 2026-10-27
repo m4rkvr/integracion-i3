@@ -68,7 +68,8 @@ export function bloqueHTML(b) {
 
     case 'thm': {
       const k = KINDS[b.kind] || KINDS.teorema;
-      const tag = `${k.et}${b.num ? ' ' + b.num : ''}`;
+      // Los del Cap. 6 (§5) dicen su capítulo: su número choca con los del 3.
+      const tag = `${k.et}${b.num ? ' ' + b.num : ''}${b.cap ? ' · Cap. ' + b.cap : ''}`;
       return `<article class="b-thm esquinas k-${b.kind}" id="${b.id}">
         <header class="b-cab">
           <a class="etq b-tag" href="#/ref/${b.id}">${tag}</a>

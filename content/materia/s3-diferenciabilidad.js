@@ -10,7 +10,7 @@ export default {
   corto: 'Diferenciabilidad',
   titulo: 'Diferenciabilidad de funciones',
   bajada: 'Variación acotada, continuidad absoluta y funciones de salto',
-  temas: ['III'],
+  temas: ['II'],
   dibujo: 'rejilla',
   resumen: r`Segundo problema del capítulo: ¿cuándo vale $F(b) - F(a) = \int_a^bF'$? Toda función de **variación acotada** es derivable c.t.p. (lema del sol naciente y números de Dini), pero la función de Cantor–Lebesgue muestra que no basta. La condición exacta es la **continuidad absoluta**: son justo las integrales indefinidas de funciones integrables.`,
   partes: [
@@ -53,7 +53,8 @@ No se supone que $F$ sea continua. Refinar una partición **no disminuye** la va
         idea:
           r`Con $F = x + iy$: $|a+ib|\le|a|+|b|\le2|a+ib|$ para $a,b$ reales, y eso compara la variación de $z$ con la de $x$ y la de $y$.`,
         demo: [
-          r`Si $F(t) = x(t) + iy(t)$, entonces $F(t_j) - F(t_{j-1}) = (x(t_j) - x(t_{j-1})) + i(y(t_j) - y(t_{j-1}))$.`,
+          r`Si $F(t) = x(t) + iy(t)$, entonces
+$$F(t_j) - F(t_{j-1}) = (x(t_j) - x(t_{j-1})) + i(y(t_j) - y(t_{j-1})).$$`,
           r`Para $a,b$ reales, $|a+ib|\le|a|+|b|\le2|a+ib|$. Aplicado a cada sumando y sumando en $j$, la variación de $F$ está acotada si y solo si lo están las de $x$ e $y$.`
         ],
         usa: ['def-rectificable', 'def-bv'] },
@@ -91,7 +92,9 @@ $$F(x) - F(a) = P_F(a,x) - N_F(a,x)\qquad\text{y}\qquad T_F(a,x) = P_F(a,x) + N_
           r`Para cualquier partición, la variación se reparte exactamente en la parte de subidas y la de bajadas; la diferencia de ambas es $F(x) - F(a)$ y la suma es la variación. Los supremos se alcanzan «a la vez» tomando refinamientos comunes.`,
         demo: [
           r`Dado $\varepsilon>0$ hay una partición de $[a,x]$ con $\big|P_F - \sum_{(+)}\big|<\varepsilon$ y $\big|N_F - \sum_{(-)}\big|<\varepsilon$. (Se toman particiones para $P_F$ y para $N_F$ por separado y luego un **refinamiento común**, que solo mejora ambas sumas.)`,
-          r`Como $F(x) - F(a) = \sum_{(+)}[F(t_j) - F(t_{j-1})] - \sum_{(-)}\big(-[F(t_j) - F(t_{j-1})]\big)$, se obtiene $|F(x) - F(a) - [P_F - N_F]|<2\varepsilon$: primera identidad.`,
+          r`Como
+$$F(x) - F(a) = \sum_{(+)}[F(t_j) - F(t_{j-1})] - \sum_{(-)}\big(-[F(t_j) - F(t_{j-1})]\big),$$
+se obtiene $|F(x) - F(a) - [P_F - N_F]|<2\varepsilon$: primera identidad.`,
           r`Para toda partición, $\sum|F(t_j) - F(t_{j-1})| = \sum_{(+)} + \sum_{(-)}$, de donde $T_F\le P_F + N_F$. Con refinamientos comunes se ve también $P_F + N_F\le T_F$.`
         ],
         usa: ['def-variaciones'] },
@@ -181,7 +184,9 @@ En efecto, aplicando (ii) a $-F(-x)$ se obtiene $D^-(F)\le D_+(F)$ c.t.p., y ent
           r`Entonces
 $$m(E_\gamma)\le\sum_k(b_k - a_k)\le\frac1\gamma\sum_k\big[F(b_k) - F(a_k)\big]\le\frac1\gamma\big(F(b) - F(a)\big).$$
 Así $m(E_\gamma)\to0$ cuando $\gamma\to\infty$, y como $\{D^+F = \infty\}\subset E_\gamma$ para todo $\gamma$, $D^+F<\infty$ c.t.p.`,
-          r`**(ii)** Se fijan reales $R>r$ y se define $E = \{x\in[a,b] : D^+(F)(x)>R\ \text{y}\ D_-(F)(x)<r\}$. Basta $m(E) = 0$ (después $R,r$ recorren los racionales).`,
+          r`**(ii)** Se fijan reales $R>r$ y se define
+$$E = \{x\in[a,b] : D^+(F)(x)>R\ \text{y}\ D_-(F)(x)<r\}.$$
+Basta $m(E) = 0$ (después $R,r$ recorren los racionales).`,
           r`Si fuese $m(E)>0$, como $R/r>1$ hay un abierto $O$ con $E\subset O\subset(a,b)$ y $m(O)<m(E)\cdot R/r$. Se escribe $O = \bigcup I_n$ (intervalos abiertos disjuntos).`,
           r`**Primer paso, en cada $I_n$.** Se aplica el corolario 3.6 a $G(x) = -F(-x) + rx$ en $-I_n$; reflejando de nuevo se obtiene un abierto $\bigcup_k(a_k,b_k)\subset I_n$, intervalos disjuntos con $F(b_k) - F(a_k)\le r(b_k - a_k)$.`,
           r`**Segundo paso, en cada $(a_k,b_k)$.** Se aplica el corolario 3.6 a $G(x) = F(x) - Rx$: se obtiene $O_n = \bigcup_{k,j}(a_{k,j},b_{k,j})$, intervalos disjuntos con $(a_{k,j},b_{k,j})\subset(a_k,b_k)$ y $F(b_{k,j}) - F(a_{k,j})\ge R(b_{k,j} - a_{k,j})$.`,
@@ -365,7 +370,7 @@ $J = J_F$ es la **función de salto asociada a $F$**. Como $\sum\alpha_n\le F(b)
 - **(ii)** $F - J$ es **creciente y continua**.`,
         demo: [
           r`**(i)** Si $x\ne x_n$ para todo $n$, cada $j_n$ es continua en $x$ y, por convergencia uniforme, $J$ lo es. Si $x = x_N$, se escribe $J = \sum_{n\le N}\alpha_nj_n + \sum_{n>N}\alpha_nj_n$: la segunda serie es continua en $x$ (mismo argumento) y la suma finita tiene un salto de tamaño $\alpha_N$ en $x_N$.`,
-          r`**(ii)** Por (i), $F - J$ es continua. Y si $y>x$, $J(y) - J(x)\le\sum_{x<x_n\le y}\alpha_n\le F(y) - F(x)$ (porque $F$ crece), luego $F(x) - J(x)\le F(y) - J(y)$: $F - J$ crece.`
+          r`**(ii)** Por (i), $F - J$ es continua. Y si $y>x$, $J(y) - J(x)\le\sum_{x<x_n\le y}\alpha_n$, que es $\le F(y) - F(x)$ (porque $F$ crece), luego $F(x) - J(x)\le F(y) - J(y)$: $F - J$ crece.`
         ],
         usa: ['def-salto'] },
 

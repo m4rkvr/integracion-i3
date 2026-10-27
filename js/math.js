@@ -3,7 +3,10 @@
    + un mini-markdown inline para el contenido.
    Copia de casino-medida/js/math.js con dos cambios, ambos en md():
      · [[ej:N|texto]] enlaza a un ejercicio (#/ejercicios/N) en vez de a
-       una referencia (#/ref/id);
+       una referencia (#/ref/id), y [[pp:id|texto]] a un problema de una
+       prueba pasada (#/pasadas/id). Los dos llevan la clase xref-ej, que
+       tiene CSS en las dos versiones; [[pp:…]] solo aparece en el
+       contenido que pinta la clásica (pasadas.js y memoria.js);
      · un bloque puede mezclar texto y lista («Entonces:\n- (i) …»): se
        parte en grupos de líneas del mismo tipo, en vez de exigir que TODO
        el bloque sea lista. Las líneas de texto se unen con un espacio y no
@@ -80,6 +83,7 @@ export function md(texto) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[\s(¡¿—-])\*([^*\n]+)\*/g, '$1<em>$2</em>')
     .replace(/\[\[ej:(\d+)\|([^\]]+)\]\]/g, '<a class="xref xref-ej" href="#/ejercicios/$1">$2</a>')
+    .replace(/\[\[pp:([a-z0-9-]+)\|([^\]]+)\]\]/g, '<a class="xref xref-ej" href="#/pasadas/$1">$2</a>')
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a class="xref" data-ref="$1" href="#/ref/$1">$2</a>')
     .replace(/\[\[([^\]]+)\]\]/g, '<a class="xref" data-ref="$1" href="#/ref/$1">$1</a>');
 

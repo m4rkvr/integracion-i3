@@ -15,7 +15,8 @@ JavaScriptCore, en cuatro capas:
      más importante: una figura bonita y falsa es peor que ninguna): el tipo
      débil de la maximal, el factor 3ᵈ del lema de Vitali, la masa 1 de los
      núcleos, que refinar no baja la variación, P − N = F(x) − F(a), el
-     contenido de Minkowski, 4π·m(Ω) ≤ ℓ², etc.
+     contenido de Minkowski, 4π·m(Ω) ≤ ℓ², las medidas de Lebesgue–Stieltjes
+     de puntos e intervalos (Ejercicio 16), etc.
   3. EL MOTOR (viz/motor.js) contra un DOM de mentira que recuerda los
      manejadores: mover un deslizador cambia el estado y el dibujo, un botón
      de opciones, un interruptor, «reiniciar», y que una reproducción termina,
@@ -58,7 +59,8 @@ var MODS = {
   figuras: __mod_js_viz_figuras_js, util: __mod_js_viz_util_js, motor: __mod_js_viz_motor_js, promedios: __mod_js_viz_promedios_js,
   maximal: __mod_js_viz_maximal_js, vitali: __mod_js_viz_vitali_js, densidad: __mod_js_viz_densidad_js, nucleos: __mod_js_viz_nucleos_js,
   variacion: __mod_js_viz_variacion_js, cantor: __mod_js_viz_cantor_js, derivadas: __mod_js_viz_derivadas_js,
-  curvas: __mod_js_viz_curvas_js, geom: __mod_js_viz_geom_js, tramos: __mod_js_viz_tramos_js
+  curvas: __mod_js_viz_curvas_js, geom: __mod_js_viz_geom_js, tramos: __mod_js_viz_tramos_js,
+  stieltjes: __mod_js_viz_stieltjes_js
 };
 var V = function (n) { return MODS[n]; };
 var FIG = V('figuras').FIGURAS;
@@ -661,6 +663,56 @@ Object.keys(tiempos).forEach(function (k) { chk(tiempos[k] < 400, k + ': un dibu
     chk(f8.T - f8.V < 0.02 * f8.T, 'tvariacion ' + k + ': con n = 256 la variación está a menos del 2 % de ∫|F′| (' + f8.V + ' vs ' + f8.T + ')');
     chk(W.modeloTV(k, 8).eps < W.modeloTV(k, 2).eps, 'tvariacion ' + k + ': ε baja al afinar');
   });
+})();
+
+/* ---- Lebesgue–Stieltjes: el Ejercicio 16 y la unicidad del Teo. 3.5 del Cap. 6 ---- */
+(function () {
+  var S = V('stieltjes'), TIPOS = ['oc', 'cc', 'oo', 'co', 'p'];
+  ['piso', 'mixta', 'heaviside'].forEach(function (k) {
+    var m = S.modeloLS(k), prev = -Infinity;
+    /* F creciente, continua por la derecha, y sus saltos son los αₖ */
+    U.malla(m.x0, m.x1, 400).forEach(function (x) { var y = S.Fde(m, x); chk(y >= prev - 1e-12, 'stieltjes ' + k + ': F no es creciente en ' + x); prev = y; });
+    m.saltos.forEach(function (j) {
+      cerca(S.Fde(m, j.x + 1e-9), S.Fde(m, j.x), 1e-6, 'stieltjes ' + k + ': F no es continua por la derecha en ' + j.x);
+      cerca(S.FizqDe(m, j.x), S.Fde(m, j.x - 1e-9), 1e-6, 'stieltjes ' + k + ': F(x⁻) no es el límite por la izquierda en ' + j.x);
+      cerca(S.Fde(m, j.x) - S.FizqDe(m, j.x), j.a, 1e-9, 'stieltjes ' + k + ': el salto en ' + j.x + ' no es su α');
+    });
+    /* la densidad es la derivada de la parte continua */
+    cerca(U.integrar(m.dens, m.x0 + 0.1, m.x1 - 0.2, 400), m.cont(m.x1 - 0.2) - m.cont(m.x0 + 0.1), 1e-6, 'stieltjes ' + k + ': la densidad no integra a la parte continua');
+    /* en todo intervalo: F(arriba) − F(abajo) = parte continua + átomos dentro; y la aditividad */
+    var R = U.azar(5);
+    for (var i = 0; i < 80; i++) {
+      var a = m.x0 + (m.x1 - m.x0) * R(), b = a + (m.x1 - a) * R();
+      if (i % 4 === 0) { a = m.saltos[i % m.saltos.length].x; b = a + (m.x1 - a) * R(); }   // extremos justo en un salto
+      if (i % 3 === 0) b = Math.max(a, m.saltos[(i + 1) % m.saltos.length].x);
+      TIPOS.forEach(function (t) {
+        var mu = S.medidaLS(m, t, a, b), pz = S.partesLS(m, t, a, b);
+        cerca(mu, pz.cont + pz.atomos, 1e-9, 'stieltjes ' + k + ' ' + t + ' a=' + a + ' b=' + b + ': F(arriba) − F(abajo) no es la parte continua más los átomos');
+        chk(mu >= -1e-12, 'stieltjes ' + k + ' ' + t + ': medida negativa');
+      });
+      /* Ejercicio 16 (a): μ{a} = F(a) − F(a⁻), μ[a,b] = F(b) − F(a⁻), μ(a,b) = F(b⁻) − F(a) */
+      cerca(S.medidaLS(m, 'p', a, a), S.Fde(m, a) - S.FizqDe(m, a), 1e-12, 'stieltjes ' + k + ': μ{a}');
+      cerca(S.medidaLS(m, 'cc', a, b), S.Fde(m, b) - S.FizqDe(m, a), 1e-12, 'stieltjes ' + k + ': μ[a,b]');
+      if (b > a) {
+        cerca(S.medidaLS(m, 'oo', a, b), S.FizqDe(m, b) - S.Fde(m, a), 1e-12, 'stieltjes ' + k + ': μ(a,b)');
+        cerca(S.medidaLS(m, 'cc', a, b), S.medidaLS(m, 'p', a, a) + S.medidaLS(m, 'oc', a, b), 1e-9, 'stieltjes ' + k + ': μ[a,b] ≠ μ{a} + μ(a,b]');
+        cerca(S.medidaLS(m, 'oc', a, b), S.medidaLS(m, 'oo', a, b) + S.medidaLS(m, 'p', b, b), 1e-9, 'stieltjes ' + k + ': μ(a,b] ≠ μ(a,b) + μ{b}');
+      }
+    }
+  });
+  /* Ejercicio 16 (b): con F = x + ⌊x⌋, μ_F((a,b]) = (b − a) + #(Z ∩ (a,b]), es decir, μ_F = m + Σ δ_n */
+  var P = S.modeloLS('piso');
+  [[-0.5, 1], [-1.2, 2.4], [0, 1], [0.3, 0.7], [-1, -1], [-1, 2]].forEach(function (ab) {
+    var a = ab[0], b = ab[1], z, enteros = 0;
+    for (z = -3; z <= 3; z++) if (z > a && z <= b) enteros++;
+    cerca(S.medidaLS(P, 'oc', a, b), (b - a) + enteros, 1e-9, 'stieltjes: con x + ⌊x⌋, μ((' + a + ',' + b + ']) no es m + Σ δ_n');
+  });
+  /* Heaviside: la delta de Dirac en 0 */
+  var H = S.modeloLS('heaviside');
+  cerca(S.medidaLS(H, 'oc', -1, 0), 1, 1e-12, 'stieltjes: δ₀((−1,0]) debe ser 1');
+  cerca(S.medidaLS(H, 'oo', -1, 0), 0, 1e-12, 'stieltjes: δ₀((−1,0)) debe ser 0');
+  cerca(S.medidaLS(H, 'oc', 0, 1), 0, 1e-12, 'stieltjes: δ₀((0,1]) debe ser 0');
+  cerca(S.medidaLS(H, 'cc', 0, 1), 1, 1e-12, 'stieltjes: δ₀([0,1]) debe ser 1');
 })();
 
 /* ================================================================ 3. el motor, contra un DOM que recuerda manejadores */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""El PDF para imprimir: los ejercicios de la I3 con sus desarrollos.
+"""El PDF para imprimir: los 16 ejercicios de la I3 con sus desarrollos.
 
 Lee el MISMO contenido que la web —content/temario.js, ejercicios.js y
 desarrollos.js— con el motor de las pruebas (JavaScriptCore), lo pasa a
@@ -63,8 +63,12 @@ FORMULA = re.compile(r'\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\\n])+?\$')
 AB, CI = '\x01', '\x02'
 
 # Símbolos que aparecen fuera de las fórmulas (en nombres de resultados).
+# Las letras griegas y la prima no están en la fuente del texto (Latin Modern):
+# fuera de las fórmulas se escriben como fórmulas.
 UNICODE = {'⇒': r'$\Rightarrow$', '→': r'$\to$', '≤': r'$\le$', '≥': r'$\ge$',
-           '¹': r'\textsuperscript{1}', '✦': '', '▸': ''}
+           '¹': r'\textsuperscript{1}', '✦': '', '▸': '',
+           'σ': r'$\sigma$', 'δ': r'$\delta$', 'ε': r'$\varepsilon$', 'μ': r'$\mu$',
+           '′': r"$'$", '−': r'$-$', '↗': r'$\nearrow$'}
 
 REFS = {}
 
@@ -156,11 +160,13 @@ PREAMBULO = r"""\documentclass[11pt]{article}
 \usepackage{needspace}
 \usepackage[hidelinks, pdfusetitle]{hyperref}
 
-\definecolor{acento}{HTML}{B4441F}
-\definecolor{azul}{HTML}{3A57A8}
-\definecolor{azulfondo}{HTML}{F0F3FB}
-\definecolor{papel}{HTML}{F7F3EC}
-\definecolor{gris}{HTML}{5E554B}
+% Los de la web de la I3: el violeta hondo de las definiciones y el azul de
+% las notas de estudio, en versión para papel.
+\definecolor{acento}{HTML}{6A3FC4}
+\definecolor{azul}{HTML}{2B6E94}
+\definecolor{azulfondo}{HTML}{EEF5FA}
+\definecolor{papel}{HTML}{F6F3FB}
+\definecolor{gris}{HTML}{5B5466}
 
 % Las macros de la web (index.html): \R, \N, \Q, \Z, \C, \Rd, \abs, \norm.
 \providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
@@ -244,7 +250,7 @@ def documento(d):
 \textbf{Cómo leerlo.} Cada ejercicio trae su enunciado y, por cada parte, la \textbf{pregunta}, un recuadro \textbf{«Lo que se usa»} con los teoremas y hechos que intervienen (en una o dos líneas) y el \textbf{desarrollo} paso a paso. Las partes con letra, (a), (b)…, son las del enunciado; cuando el enunciado no trae partes, la división numerada es nuestra.
 
 \smallskip
-\textbf{Qué es de quién.} Los enunciados son los del temario y, cuando el temario solo cita el libro, la traducción de Stein--Shakarchi, \emph{Real Analysis}, cap.~3. Los números de resultados (Teorema 1.13, Corolario 3.7…) son los de ese capítulo. \textbf{Los desarrollos no son del libro ni del profesor}: son una propuesta para estudiar y conviene contrastarlos con la materia.
+\textbf{Qué es de quién.} Los enunciados son los del temario y, cuando el temario solo cita el libro, la traducción de Stein--Shakarchi, \emph{Real Analysis}, caps.~3 y 6. Los números de resultados (Teorema 3.11, Corolario 1.5…) son los del Cap.~3; los del Cap.~6 lo dicen («Teorema 1.5 del Cap.~6»). \textbf{Los desarrollos no son del libro ni del profesor}: son una propuesta para estudiar y conviene contrastarlos con la materia.
 \end{tcolorbox}
 \medskip
 {\sffamily\bfseries\color{acento}\large Índice}\par

@@ -10,7 +10,7 @@ export default {
   corto: 'Curvas',
   titulo: 'Curvas rectificables y desigualdad isoperimétrica',
   bajada: r`Longitud de arco, contenido de Minkowski y $4\pi m(\Omega)\le\ell(\Gamma)^2$`,
-  temas: ['IV'],
+  temas: [],          // las curvas rectificables no entran en la I3
   dibujo: 'ondas',
   resumen: r`La fórmula $L = \int_a^b\sqrt{x'^2 + y'^2}\,dt$ vale si las coordenadas son **absolutamente continuas**, no basta con variación acotada. La longitud coincide con el **contenido de Minkowski** de la curva, y con él se prueba la desigualdad isoperimétrica general en el plano: entre las curvas de longitud dada, el círculo encierra la mayor área.`,
   partes: [
@@ -208,7 +208,10 @@ $$\Omega^+(\delta)\supset\Omega + D(\delta),\qquad\Omega\supset\Omega^-(\delta) 
           r`Por la **desigualdad de Brunn–Minkowski** (Teorema 5.1 del Cap. 1) aplicada a la primera inclusión,
 $$m(\Omega^+(\delta))\ge\big(m(\Omega)^{1/2} + m(D(\delta))^{1/2}\big)^2.$$
 Como $m(D(\delta)) = \pi\delta^2$ y $(A+B)^2\ge A^2 + 2AB$, resulta $m(\Omega^+(\delta))\ge m(\Omega) + 2\pi^{1/2}\delta\,m(\Omega)^{1/2}$.`,
-          r`Análogamente con la segunda inclusión: $m(\Omega)\ge m(\Omega^-(\delta)) + 2\pi^{1/2}\delta\,m(\Omega^-(\delta))^{1/2}$, es decir, $-m(\Omega^-(\delta))\ge-m(\Omega) + 2\pi^{1/2}\delta\,m(\Omega^-(\delta))^{1/2}$.`,
+          r`Análogamente con la segunda inclusión:
+$$m(\Omega)\ge m(\Omega^-(\delta)) + 2\pi^{1/2}\delta\,m(\Omega^-(\delta))^{1/2},$$
+es decir,
+$$-m(\Omega^-(\delta))\ge-m(\Omega) + 2\pi^{1/2}\delta\,m(\Omega^-(\delta))^{1/2}.$$`,
           r`Por (17), $m(\Gamma^\delta) = m(\Omega^+(\delta)) - m(\Omega^-(\delta))$, y con las dos desigualdades
 $$m(\Gamma^\delta)\ge2\pi^{1/2}\delta\Big(m(\Omega)^{1/2} + m(\Omega^-(\delta))^{1/2}\Big).$$`,
           r`Se divide por $2\delta$ y se toma $\limsup_{\delta\to0}$. Como $\Omega^-(\delta)\nearrow\Omega$ cuando $\delta\to0$, $\mathcal M^*(\Gamma)\ge\pi^{1/2}\cdot2\,m(\Omega)^{1/2}$.`,

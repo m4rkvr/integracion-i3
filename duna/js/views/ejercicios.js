@@ -34,7 +34,7 @@ function panelHTML(t) {
       </div>
     </header>
     <div class="ex-rejilla">
-      ${ejs.map(e => ejercicioHTML(e, { chips: chipsMateria(e.usa) })).join('') || '<p class="ex-vacio etq">Aún sin ejercicios: el profesor no los ha publicado.</p>'}
+      ${ejs.map(e => ejercicioHTML(e, { chips: chipsMateria(e.usa) })).join('')}
     </div>
   </section>`;
 }
@@ -48,7 +48,7 @@ export function vistaEjercicios(host, destino) {
     <header class="ex-cab">
       <div class="etq">${CURSO.sigla} · ${CURSO.nombre}</div>
       <h1 class="ex-titulo">Los campamentos</h1>
-      <p class="ex-bajada">${CURSO.documento}. ${TEMAS.length} temas provisionales; los ejercicios del profesor aún no se han publicado y llegarán aquí con su desarrollo por partes.</p>
+      <p class="ex-bajada">${CURSO.documento}. Cuatro temas, ${EJERCICIOS.length} ejercicios; los que el temario solo cita del libro van traducidos enteros, y cada uno trae su desarrollo por partes.</p>
     </header>
     <div class="ex-pestanas" role="tablist" aria-label="Temas de la I3">
       ${TEMAS.map((t, k) => {

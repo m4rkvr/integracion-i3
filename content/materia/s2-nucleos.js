@@ -10,7 +10,7 @@ export default {
   corto: 'Núcleos',
   titulo: 'Núcleos buenos y aproximaciones de la identidad',
   bajada: 'Convoluciones que recuperan $f$ en su conjunto de Lebesgue',
-  temas: ['II'],
+  temas: ['I'],
   dibujo: 'orbita',
   resumen: r`Una familia de núcleos $K_\delta$ con integral $1$ y cota $|K_\delta(x)|\le A\delta^{-d}$, $|K_\delta(x)|\le A\delta/|x|^{d+1}$ es una **aproximación de la identidad**: $f*K_\delta\to f$ en todo punto del conjunto de Lebesgue de $f$ y también en $L^1$. Son ejemplos el núcleo de Poisson, el del calor y el de Fejér.`,
   partes: [
@@ -48,7 +48,8 @@ con $f$ integrable fija y $K_\delta$ una familia de funciones llamadas **núcleo
 $$\int_{|x|\ge\epsilon}\frac{dx}{|x|^{d+1}}\le\frac C\epsilon\quad\text{para algún } C>0 \text{ y todo } \epsilon>0,\tag{5}$$
 y se parte la integral en $|x|<\delta$ y $|x|\ge\delta$:
 $$\int_{\R^d}|K_\delta|\le A\int_{|x|<\delta}\frac{dx}{\delta^d} + A\delta\int_{|x|\ge\delta}\frac{dx}{|x|^{d+1}}\le A' + A''<\infty.$$
-La condición (iii) sale de (5) otra vez: $\int_{|x|\ge\eta}|K_\delta|\le A\delta\int_{|x|\ge\eta}|x|^{-d-1}dx\le A'\delta/\eta\to0$.` },
+La condición (iii) sale de (5) otra vez:
+$$\int_{|x|\ge\eta}|K_\delta|\le A\delta\int_{|x|\ge\eta}|x|^{-d-1}dx\le A'\delta/\eta\to0.$$` },
 
       { t: 'p', md:
         r`El nombre viene de que $f\mapsto f*K_\delta$ converge a la identidad $f\mapsto f$ cuando $\delta\to0$. Heurísticamente, $K_\delta\to D$, la «función» **delta de Dirac** (valor $\infty$ en $0$, $0$ en el resto, integral $1$), y $f*D = f$: $D$ hace de **identidad para la convolución**. Un ejemplo típico: $K_\delta$ soportado en $|x|<\delta$ con altura $1/2\delta$ (en $d=1$).` },
@@ -119,7 +120,9 @@ para todo $x$ del conjunto de Lebesgue de $f$. En particular, para casi todo $x$
         idea:
           r`Como $\int K_\delta = 1$, el error es $\int[f(x-y) - f(x)]K_\delta(y)\,dy$. Se parte $\R^d$ en la bola $|y|\le\delta$ y las coronas diádicas $2^k\delta<|y|\le2^{k+1}\delta$; en cada una el núcleo se acota (por (ii′) o (iii′)) y lo que queda es un promedio de $|f(x-y) - f(x)|$, que es $A(r)$, pequeño en puntos de Lebesgue.`,
         demo: [
-          r`Como $\int K_\delta = 1$, $(f*K_\delta)(x) - f(x) = \int[f(x-y) - f(x)]K_\delta(y)\,dy$, y por tanto
+          r`Como $\int K_\delta = 1$,
+$$(f*K_\delta)(x) - f(x) = \int[f(x-y) - f(x)]K_\delta(y)\,dy,$$
+y por tanto
 $$|(f*K_\delta)(x) - f(x)|\le\int|f(x-y) - f(x)|\,|K_\delta(y)|\,dy.$$
 Basta ver que el lado derecho tiende a $0$.`,
           r`Se parte la integral en la bola y las coronas:
@@ -128,7 +131,8 @@ $$\int|f(x-y) - f(x)|\,|K_\delta(y)|\,dy = \int_{|y|\le\delta} + \sum_{k=0}^\inf
 $$\int_{|y|\le\delta}|f(x-y) - f(x)|\,|K_\delta(y)|\,dy\le\frac c{\delta^d}\int_{|y|\le\delta}|f(x-y) - f(x)|\,dy\le c\,A(\delta).$$`,
           r`**Coronas.** Por (iii′), cada término es
 $$\le\frac{c\,\delta}{(2^k\delta)^{d+1}}\int_{|y|\le2^{k+1}\delta}|f(x-y) - f(x)|\,dy\le c'\,2^{-k}A(2^{k+1}\delta).$$`,
-          r`Sumando: $|(f*K_\delta)(x) - f(x)|\le c\,A(\delta) + c'\sum_{k\ge0}2^{-k}A(2^{k+1}\delta)$.`,
+          r`Sumando:
+$$|(f*K_\delta)(x) - f(x)|\le c\,A(\delta) + c'\sum_{k\ge0}2^{-k}A(2^{k+1}\delta).$$`,
           r`Dado $\varepsilon>0$, se toma $N$ con $\sum_{k\ge N}2^{-k}<\varepsilon$. Haciendo $\delta$ pequeño, el [[lema-2.2|lema 2.2]] da $A(2^k\delta)<\varepsilon/N$ para $k = 0,\dots,N-1$; y para $k\ge N$ se usa $A\le M$. Resulta $|(f*K_\delta)(x) - f(x)|\le C\varepsilon$ para $\delta$ pequeño.`
         ],
         usa: ['def-aprox-identidad', 'lema-2.2', 'cor-1.6'] },

@@ -12,7 +12,8 @@
    ============================================================ */
 
 import { PARTES, REFS } from '../../../content/index.js';
-import { CURSO, TEMAS } from '../../../content/temario.js';
+import { EJERCICIOS } from '../../../content/ejercicios.js';
+import { CURSO } from '../../../content/temario.js';
 import { cada } from '../reloj.js';
 import { quieto } from '../estado.js';
 import { semilla } from '../azar.js';
@@ -29,8 +30,8 @@ export function vistaPortada(host, { alEntrar } = {}) {
         <h1 class="po-titulo" id="poTitulo">Integral</h1>
         <canvas class="po-arena" aria-hidden="true"></canvas>
       </div>
-      <p class="po-sub etq">Interrogación 3 <span aria-hidden="true">✦</span> Capítulo 3</p>
-      <p class="po-bajada">La teoría de integración de Stein–Shakarchi en español, como una travesía de ${PARTES.length} etapas, con los ejercicios del temario por venir.</p>
+      <p class="po-sub etq">Interrogación 3 <span aria-hidden="true">✦</span> Capítulos 3 y 6</p>
+      <p class="po-bajada">La teoría de integración de Stein–Shakarchi en español, como una travesía de ${PARTES.length} etapas, y los ${EJERCICIOS.length} ejercicios del temario, desarrollados por partes.</p>
       <div class="po-acciones">
         <button class="po-entrar" type="button" data-entrar>
           <span class="po-entrar-txt">Entrar</span><span class="po-entrar-nota" aria-hidden="true">♪</span>
@@ -41,7 +42,7 @@ export function vistaPortada(host, { alEntrar } = {}) {
     </div>
     <div class="po-pie etq">
       <span>${resultados} resultados</span><span aria-hidden="true">✦</span>
-      <span>${TEMAS.length} campamentos</span><span aria-hidden="true">✦</span>
+      <span>${EJERCICIOS.length} ejercicios</span><span aria-hidden="true">✦</span>
       <a href="../#/">versión clásica</a>
     </div>
   </section>`;

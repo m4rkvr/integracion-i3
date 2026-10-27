@@ -1,0 +1,419 @@
+/* ============================================================
+   memoria.css — las pruebas pasadas y la sección de memoria
+
+   PASADAS: las fichas son las de ejercicios (ejercicios.css); aquí va
+   solo lo propio: el resumen en puntos, el número con su parte y la
+   lista de lo que no entra.
+
+   MEMORIA: todo es nuestro, así que va en el azul de las notas de
+   estudio (tokens.css). El violeta queda para la estructura —letras de
+   grupo, titulares, enlaces—, como en el resto del sitio.
+   ============================================================ */
+
+/* ------------------------------------------------------------ pasadas */
+
+.pp-resumen { margin-bottom: 10px; }
+.pp-resumen-sigla { font-size: 20px; white-space: nowrap; }
+.pp-barra { height: 6px; margin: 8px 0 6px; background: var(--linea-suave); }
+.pp-barra i { display: block; height: 100%; background: var(--violeta); }
+
+.pp-id { font-size: 30px; line-height: 1; padding: 16px 0 12px; }
+
+.pp-num { display: inline-flex; align-items: baseline; gap: 3px; }
+.pp-num-parte { font-size: 20px; color: var(--lavanda); }
+
+.pp-tema { color: var(--crema-2); border: 1px solid var(--linea-suave); padding: 0 6px; }
+.pp-tema:hover { color: var(--violeta); border-color: var(--linea); }
+
+/* El puente a la memoria (y en Ejercicios, a la prueba en que salió). */
+.ej-memoria {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--linea-suave);
+}
+
+.pp-fuera { margin-top: 18px; padding: 12px 16px 14px; border: 1px dashed var(--crema-3); }
+.pp-fuera > .etq { color: var(--crema-3); }
+.pp-fuera-lista { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.pp-fuera-lista li {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px;
+  font-size: 14.5px; color: var(--crema-2);
+}
+.pp-fuera-num { grid-row: span 2; padding-top: 2px; font-family: var(--f-mono); font-size: 12px; color: var(--crema-3); }
+.pp-fuera-tit { min-width: 0; color: var(--crema-2); }
+.pp-fuera-pts { font-family: var(--f-mono); font-size: 11px; color: var(--crema-3); white-space: nowrap; }
+.pp-fuera-por { font-size: 13px; color: var(--crema-3); }
+
+/* ------------------------------------------------------------ memoria: piezas comunes */
+
+.me-sec { margin-top: 52px; }
+.me-h2 {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 0 0 14px; font-size: 26px; color: var(--crema);
+}
+.me-h2-num {
+  flex: none; padding: 2px 7px;
+  font-family: var(--f-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em;
+  color: var(--violeta); border: 1px solid var(--linea);
+}
+.me-bajada { max-width: 720px; margin: 0 0 18px; font-size: 16px; color: var(--crema-2); }
+.me-bajada b { color: var(--crema); font-weight: 600; }
+
+/* La letra de un grupo, en pequeño (mapa, hoja de fórmulas). */
+.me-letra {
+  display: inline-block; min-width: 28px; margin-right: 10px; padding: 5px 4px 3px;
+  font-family: var(--f-display); font-size: 18px; line-height: 1; text-align: center;
+  color: var(--tinta); background: var(--violeta);
+}
+.me-chip { font-size: 11.5px; }
+
+/* ------------------------------------------------------------ el método */
+
+.me-metodo {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px;
+}
+.me-metodo-paso {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px;
+  padding: 14px 16px; border-left: 3px solid var(--azul); background: rgba(58, 126, 168, .08);
+}
+.me-metodo-n { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--azul-claro); }
+.me-metodo-cuerpo { min-width: 0; }
+.me-metodo-tit { margin-bottom: 4px; font-weight: 600; }
+.me-metodo-txt { font-size: 15px; color: var(--crema-2); }
+.me-metodo-txt p { margin: 0; }
+.me-metodo-txt strong { color: var(--crema); }
+
+/* ------------------------------------------------------------ las tarjetas de grupo */
+
+.me-gtarjetas {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px;
+}
+.me-gtarjeta {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px;
+  padding: 16px; color: var(--crema);
+  background: var(--noche-2); border: 1px solid var(--linea-suave);
+  transition: border-color .15s, transform .15s;
+}
+.me-gtarjeta:hover { color: var(--crema); border-color: var(--violeta); transform: translateY(-2px); }
+.me-gletra {
+  align-self: start; padding: 10px 0 6px;
+  font-family: var(--f-display); font-size: 44px; line-height: 1; text-align: center;
+  color: var(--tinta); background: var(--violeta);
+}
+.me-gtarjeta-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.me-gnombre { font-family: var(--f-display); font-size: 26px; line-height: 1; color: var(--violeta); }
+.me-gtit { font-size: 15px; line-height: 1.4; }
+.me-gmantra { padding-left: 10px; border-left: 2px solid var(--azul); font-size: 14px; line-height: 1.45; color: var(--azul-claro); }
+.me-gsiglas { font-family: var(--f-mono); font-size: 11px; color: var(--crema-3); }
+
+/* ------------------------------------------------------------ el mapa de relaciones */
+
+.me-mapa-wrap { overflow-x: auto; border: 1px solid var(--linea-suave); background: rgba(19, 14, 23, .6); }
+.me-mapa { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.me-mapa th, .me-mapa td { padding: 0; font-weight: 400; }
+
+.me-mapa-esq, .me-mapa-fila {
+  position: sticky; left: 0; z-index: 1;
+  text-align: left; background: var(--noche-2);
+  border-right: 1px solid var(--linea-suave);
+}
+/* La primera columna se encoge a su contenido (1 %) y el resto del ancho se
+   reparte entre las herramientas: así los puntos quedan junto a los títulos. */
+.me-mapa-esq {
+  width: 1%;
+  vertical-align: bottom; padding: 8px 10px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--crema-3);
+}
+.me-mapa-tema {
+  padding: 6px 4px; text-align: center;
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--violeta); border-bottom: 1px solid var(--linea);
+}
+.me-mapa-tema + .me-mapa-tema { border-left: 1px solid var(--linea-suave); }
+.me-mapa-h { height: 84px; padding: 8px 4px; vertical-align: bottom; border-bottom: 1px solid var(--linea-suave); }
+.me-mapa-h span {
+  display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--crema-2);
+}
+
+.me-mapa-grupo th { padding: 14px 10px 6px; text-align: left; border-top: 1px solid var(--linea); }
+.me-mapa-grupo a {
+  position: sticky; left: 10px;
+  display: inline-flex; align-items: center;
+  font-family: var(--f-display); font-size: 18px; color: var(--crema);
+}
+.me-mapa-grupo a:hover { color: var(--violeta); }
+
+.me-mapa-fila a { display: flex; align-items: baseline; gap: 10px; padding: 6px 10px; color: var(--crema); }
+.me-mapa-fila a:hover .me-mapa-sigla { color: var(--lavanda); }
+.me-mapa-sigla { flex: none; min-width: 78px; font-family: var(--f-mono); font-size: 12px; color: var(--violeta); white-space: nowrap; }
+.me-mapa-tit {
+  max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; color: var(--crema-2);
+}
+
+.me-mapa-c { min-width: 30px; text-align: center; vertical-align: middle; border-top: 1px solid var(--linea-suave); }
+.me-mapa-c.si { background: rgba(157, 108, 240, .05); }
+.me-punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--violeta); vertical-align: middle; }
+
+.me-mapa tbody tr:not(.me-mapa-grupo):hover > * { background-color: var(--noche-3); }
+
+.me-leyenda {
+  list-style: none; margin: 16px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 8px 22px;
+}
+.me-leyenda-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--crema-2); }
+.me-leyenda-c { min-width: 58px; font-family: var(--f-mono); font-size: 12px; color: var(--violeta); }
+.me-leyenda-n { flex: 1; min-width: 0; }
+
+/* ------------------------------------------------------------ parentescos */
+
+.me-paren-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 26px; }
+/* Sin gemelos (la I3) solo queda la columna de los primos, en dos columnas de tarjetas. */
+.me-paren-cols.sin-gemelos { grid-template-columns: minmax(0, 1fr); }
+.me-paren-cols.sin-gemelos .me-paren-lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.me-paren-col { min-width: 0; }
+.me-paren-etq { color: var(--violeta); }
+.me-paren-sub { margin: 4px 0 12px; font-size: 14px; color: var(--crema-3); }
+.me-paren-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.me-paren { padding: 10px 14px; border-left: 3px solid var(--azul); background: rgba(58, 126, 168, .08); }
+.me-paren.tipo-gemelos { border-left-color: var(--violeta); background: rgba(157, 108, 240, .06); }
+.me-paren-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.me-paren-sep { font-family: var(--f-mono); color: var(--crema-3); }
+.me-paren-txt { font-size: 14.5px; color: var(--crema-2); }
+.me-paren-txt p { margin: 0; }
+
+/* ------------------------------------------------------------ la hoja de fórmulas */
+
+.me-hoja { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 16px; }
+.me-hoja-grupo { min-width: 0; padding: 12px 16px 14px; background: var(--noche-2); border: 1px solid var(--linea-suave); }
+.me-hoja-cab { display: flex; align-items: center; margin-bottom: 6px; font-family: var(--f-display); font-size: 20px; color: var(--crema); }
+.me-hoja-cab:hover { color: var(--violeta); }
+.me-hoja-lista { list-style: none; margin: 0; padding: 0; }
+.me-hoja-item { padding: 8px 0 4px; border-top: 1px dashed rgba(142, 199, 234, .25); }
+.me-hoja-item:first-child { border-top: 0; }
+.me-hoja-nombre { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--azul-claro); }
+.me-hoja-tex p { margin: 0; }
+.me-hoja-tex mjx-container[display="true"] { margin: .3em 0 !important; }
+
+/* ------------------------------------------------------------ un grupo: cabecera */
+
+.me-grupo .me-sec:first-of-type { margin-top: 36px; }
+
+.me-cab { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: center; margin: 4px 0 22px; }
+.me-cab-letra {
+  padding: 14px 0 8px;
+  font-family: var(--f-display); font-size: 96px; line-height: .9; text-align: center;
+  color: var(--tinta); background: var(--violeta);
+}
+.me-cab-txt { min-width: 0; }
+.me-cab-nombre {
+  margin: 6px 0 6px;
+  font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 5.4vw, 64px); line-height: .95;
+  color: var(--violeta); text-transform: uppercase;
+}
+.me-cab-tit { margin: 0; font-size: 19px; color: var(--crema); }
+
+.me-gnav { display: flex; flex-wrap: wrap; gap: 6px; }
+.me-gnav-a {
+  padding: 5px 10px;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em;
+  color: var(--crema-2); border: 1px solid var(--linea-suave);
+}
+.me-gnav-a b { font-weight: 700; color: var(--violeta); }
+.me-gnav-a:hover { color: var(--crema); border-color: var(--violeta); }
+.me-gnav-a.activa { color: var(--tinta); background: var(--violeta); border-color: var(--violeta); }
+.me-gnav-a.activa b { color: var(--tinta); }
+
+/* ------------------------------------------------------------ un grupo: lo que hay que tener */
+
+.me-mantra { margin-bottom: 14px; padding: 14px 18px; border-left: 4px solid var(--azul); background: rgba(58, 126, 168, .12); }
+.me-mantra .etq { color: var(--azul-claro); }
+.me-mantra-txt { margin-top: 4px; font-size: 20px; line-height: 1.45; color: var(--crema); }
+
+.me-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 14px 0; }
+.me-caja { min-width: 0; padding: 12px 16px 14px; background: rgba(13, 10, 15, .55); border: 1px solid rgba(142, 199, 234, .25); }
+.me-caja-etq { margin-bottom: 6px; color: var(--azul-claro); }
+.me-caja-txt { font-size: 15.5px; }
+.me-caja-txt p { margin: 0 0 .5em; }
+.me-caja-txt p:last-child { margin-bottom: 0; }
+.me-caja strong { color: var(--crema); font-weight: 600; }
+.me-caja a.xref { color: var(--azul-claro); border-bottom-color: rgba(142, 199, 234, .45); }
+.me-cadena { margin: 14px 0; border-left: 3px solid var(--azul); }
+.me-trampas { border-style: dashed; }
+
+.me-lista { list-style: none; margin: 0; padding: 0; }
+.me-lista li { position: relative; margin: .35em 0; padding-left: 20px; font-size: 15.5px; }
+.me-lista li::before {
+  content: ''; position: absolute; left: 2px; top: .8em;
+  width: 10px; height: 1.5px; background: var(--azul-claro);
+}
+.me-esqueleto { margin: 0; padding-left: 1.5em; }
+.me-esqueleto li { margin: .35em 0; font-size: 15.5px; }
+.me-esqueleto li::marker { font-family: var(--f-mono); color: var(--azul-claro); }
+
+/* ------------------------------------------------------------ un grupo: el formulario */
+
+.me-formulas {
+  list-style: none; margin: 0; padding: 0; counter-reset: formula;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 12px;
+}
+.me-formula {
+  counter-increment: formula; min-width: 0;
+  padding: 12px 16px; background: var(--noche-2);
+  border: 1px solid var(--linea-suave); border-top: 2px solid var(--azul-claro);
+}
+.me-formula-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.me-formula-cab::before {
+  content: counter(formula, decimal-leading-zero); padding: 0 5px;
+  font-family: var(--f-mono); font-size: 11px; color: var(--azul-claro);
+  border: 1px solid rgba(142, 199, 234, .5);
+}
+.me-formula-nombre { font-size: 15.5px; font-weight: 600; }
+.me-formula-tex { margin: 4px 0; }
+.me-formula-tex p { margin: 0; }
+.me-formula-cuando { font-size: 14px; color: var(--crema-2); }
+.me-formula-cuando .etq { margin-right: 6px; color: var(--azul-claro); }
+.me-formula-cuando a.xref { color: var(--azul-claro); border-bottom-color: rgba(142, 199, 234, .45); }
+
+/* ------------------------------------------------------------ un grupo: las tarjetas de gol */
+
+.me-goles-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.me-goles-cab .me-h2 { margin: 0; }
+.me-tapar { flex: none; }
+.me-tapar[aria-pressed="true"] { background: var(--azul); border-color: var(--azul-claro); color: var(--crema); }
+.me-goles-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+.gol { padding: 14px 18px 12px; background: var(--noche-2); border: 1px solid var(--linea-suave); border-left: 3px solid var(--azul); }
+.gol-cab { display: flex; align-items: flex-start; gap: 14px; }
+.gol-sigla { flex: none; min-width: 74px; font-family: var(--f-display); font-size: 22px; line-height: 1.15; color: var(--violeta); }
+.gol-sigla:hover { color: var(--lavanda); }
+.gol-cab-txt { flex: 1; min-width: 0; }
+.gol-tit { margin: 0 0 4px; font-size: 18px; line-height: 1.3; color: var(--crema); }
+.gol-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.gol-gemelo { color: var(--violeta); }
+.gol-gemelo:hover { color: var(--lavanda); }
+
+/* minmax(0, 1fr) y no la columna automática, que crece hasta la fórmula
+   más ancha y en un móvil empuja la página a 600 px (ver ejercicios.css). */
+.gol-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.gol-fila, .gol-ojo { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+.gol-etq { padding-top: 3px; color: var(--azul-claro); }
+.gol-lista { list-style: none; margin: 0; padding: 0; }
+.gol-lista li { position: relative; margin: .2em 0; padding-left: 18px; font-size: 15px; }
+.gol-lista li::before {
+  content: ''; position: absolute; left: 2px; top: .78em;
+  width: 8px; height: 1.5px; background: var(--azul-claro);
+}
+.gol-pasos { margin: 0; padding-left: 1.3em; }
+.gol-pasos li { margin: .2em 0; font-size: 15px; }
+.gol-pasos li::marker { font-family: var(--f-mono); color: var(--azul-claro); }
+.gol-pasos strong { color: var(--crema); }
+.gol-gol { padding: 8px 14px 10px; border: 1px solid var(--azul-claro); background: rgba(58, 126, 168, .12); }
+.gol-gol p { margin: 0; }
+.gol-gol mjx-container[display="true"] { margin: .35em 0 !important; }
+.gol-ojo { padding-top: 8px; border-top: 1px dashed rgba(142, 199, 234, .3); font-size: 14.5px; color: var(--crema-2); }
+.gol-ojo-txt { min-width: 0; }
+.gol-cuerpo a.xref { color: var(--azul-claro); border-bottom-color: rgba(142, 199, 234, .45); }
+
+.gol-pie {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linea-suave);
+}
+.gol-hs { display: flex; flex-wrap: wrap; gap: 4px; }
+.gol-h {
+  padding: 1px 6px;
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em;
+  color: var(--crema-2); border: 1px solid var(--linea-suave);
+}
+.gol-ir { font-family: var(--f-mono); font-size: 12px; }
+
+/* Tapar: sin respuestas a la vista hasta destapar una tarjeta o todas. */
+.gol-destapar {
+  display: none; flex: none; padding: 6px 10px; cursor: pointer;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--azul-claro); background: none; border: 1px solid rgba(142, 199, 234, .5);
+}
+.gol-destapar:hover { color: var(--crema); background: var(--azul); }
+.gol-tapa { display: none; margin: 10px 0 0; font-size: 14px; font-style: italic; color: var(--crema-3); }
+.me-goles.tapado .gol-destapar { display: inline-block; }
+.me-goles.tapado .gol:not(.destapada) .gol-cuerpo,
+.me-goles.tapado .gol:not(.destapada) .gol-pie { display: none; }
+.me-goles.tapado .gol:not(.destapada) .gol-tapa { display: block; }
+.me-goles.tapado .gol.destapada { border-left-color: var(--azul-claro); }
+
+/* ------------------------------------------------------------ el desarrollo compacto
+
+   La hoja de la prueba: papel crema cuadriculado y tinta, el único sitio
+   con fondo claro aparte de las definiciones. Es nuestro (filete azul de
+   las notas de estudio) y termina con su «∎», que no va en el contenido. */
+
+.compacto {
+  min-width: 0; max-width: 720px;   /* una hoja chica, no una franja */
+  margin-top: 4px; padding: 10px 16px 10px;
+  font-size: 15px; line-height: 1.55; color: var(--tinta);
+  background-color: var(--crema);
+  background-image:
+    linear-gradient(rgba(58, 126, 168, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 126, 168, .13) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid rgba(58, 126, 168, .55);
+  border-left: 4px solid var(--azul);
+}
+.compacto ::selection { background: var(--azul); color: var(--crema); }
+.compacto-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; }
+.compacto-etq {
+  font-family: var(--f-mono); font-size: 11.5px; font-weight: 700;
+  letter-spacing: var(--track-etq); text-transform: uppercase; color: var(--azul);
+}
+.compacto-sub { font-family: var(--f-mono); font-size: 11px; color: rgba(15, 8, 20, .62); }
+.compacto-cuerpo p { margin: 0 0 .55em; }
+.compacto-cuerpo p:last-child { margin-bottom: 0; }
+.compacto-cuerpo strong { color: var(--tinta); font-weight: 700; }
+.compacto-cuerpo ul { list-style: none; margin: .3em 0 .55em; padding: 0; }
+.compacto-cuerpo ul li { position: relative; margin: .2em 0; padding-left: 18px; }
+.compacto-cuerpo ul li::before {
+  content: ''; position: absolute; left: 2px; top: .78em;
+  width: 8px; height: 1.5px; background: var(--azul);
+}
+.compacto-cuerpo mjx-container[display="true"] { margin: .4em 0 !important; }
+.compacto .compacto-cuerpo a.xref { color: var(--tinta); border-bottom-color: rgba(15, 8, 20, .45); }
+.compacto-cuerpo::after {
+  content: '∎'; display: block; margin-top: 2px;
+  text-align: right; line-height: 1; color: var(--azul);
+}
+
+.compacto-plegado { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea-suave); }
+.compacto-plegado[open] > .compacto { margin-top: 12px; }
+.compacto-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; cursor: pointer; list-style: none; }
+.compacto-sum::-webkit-details-marker { display: none; }
+.compacto-sum .b-demo-flecha { color: var(--azul-claro); }
+.compacto-sum-etq { color: var(--azul-claro); }
+.compacto-sum:hover .compacto-sum-etq { color: var(--crema); }
+.compacto-sum-n { font-family: var(--f-mono); font-size: 11px; color: var(--crema-3); }
+
+/* ------------------------------------------------------------ móvil */
+
+@media (max-width: 880px) {
+  .compacto { padding: 9px 11px 9px; font-size: 14.5px; }
+  .compacto-cuerpo mjx-container[display="true"] { font-size: 90%; }
+  .me-h2 { font-size: 22px; gap: 10px; }
+  .me-cab { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; }
+  .me-cab-letra { font-size: 60px; padding: 10px 0 6px; }
+  .me-cab-tit { font-size: 17px; }
+  .me-mantra-txt { font-size: 18px; }
+  .me-dos, .me-paren-cols { grid-template-columns: minmax(0, 1fr); }
+  .me-mapa-tit { display: none; }
+  .me-mapa-sigla { min-width: 0; }
+  .gol { padding: 12px 12px 10px; }
+  .gol-cab { flex-wrap: wrap; gap: 8px 12px; }
+  .gol-sigla { min-width: 0; font-size: 19px; }
+  .gol-fila, .gol-ojo { grid-template-columns: minmax(0, 1fr); }
+  .pp-fuera-lista li { grid-template-columns: 48px minmax(0, 1fr); }
+  /* Las fórmulas para memorizar, un poco más chicas, para que quepan sin
+     deslizar (las largas ya van partidas en líneas). Se achica el contenedor:
+     MathJax pone su propio tamaño en mjx-container, relativo a este. */
+  .me-formula-tex, .me-hoja-tex, .gol-gol { font-size: 14.5px; }
+  .gol-gol { padding: 8px 10px 10px; }
+}

@@ -1,8 +1,8 @@
 /* ============================================================
    views/mapa.js — la travesía: la materia como una ruta de caravana
 
-   13 hitos (las partes) sobre una ruta que cruza cuatro regiones (§1–§4),
-   y 5 campamentos (los temas de la I3) cerca de las etapas que piden sus
+   16 hitos (las partes) sobre una ruta que cruza cinco regiones (§1–§5),
+   y 4 campamentos (los temas de la I3) cerca de las etapas que piden sus
    ejercicios. Pasar por un campamento traza caminos a esas etapas; pasar
    por un hito cuenta qué hay en él y qué ejercicios lo necesitan, y toca
    una nota del modo: recorrer el mapa con el ratón es tocar una melodía.
@@ -267,9 +267,9 @@ export function vistaMapa(host) {
   host.innerHTML = `
   <section class="mp">
     <header class="mp-cab">
-      <div class="etq">Stein–Shakarchi · Capítulo 3</div>
+      <div class="etq">Stein–Shakarchi · Capítulos 3 y 6</div>
       <h1 class="mp-titulo">La travesía</h1>
-      <p class="mp-bajada">${PARTES.length} etapas, de la derivación de la integral a la desigualdad isoperimétrica. Los campamentos son los temas (provisionales) de la I3.</p>
+      <p class="mp-bajada">${PARTES.length} etapas, de la derivación de la integral a la medida de Lebesgue–Stieltjes (la §4, curvas, no entra en la I3). Los campamentos son los temas de la I3.</p>
     </header>
     <div class="mp-lienzo">
       ${svgMapa(T)}

@@ -9,6 +9,7 @@
 import { md, mdInline, tipografiar } from '../math.js';
 import { SECCIONES, PARTES, parte, KINDS, etiquetaCorta } from '../../content/index.js';
 import { EJERCICIOS } from '../../content/ejercicios.js';
+import { PASADAS, siglaPasada } from '../../content/pasadas.js';
 import { noEncontrado, resaltar } from './comun.js';
 import { bloqueHTML } from './bloques.js';
 import { dibujo } from './dibujos.js';
@@ -25,19 +26,19 @@ export function vistaMateria(host) {
   host.innerHTML = `
   <div class="pagina">
     <header class="cab-pagina">
-      <div class="etq">Stein–Shakarchi · Capítulo 3 · pp. 99–155</div>
+      <div class="etq">Stein–Shakarchi · Cap. 3 (pp. 99–155) y Cap. 6 (§1 y §3.3)</div>
       <h1 class="titulo-display">Materia</h1>
-      <p class="cab-bajada">El capítulo de teoría de integración en español, en ${SECCIONES.length} secciones y ${PARTES.length} partes. Cada resultado numerado conserva el número del libro; lo que no es del libro va marcado como <span class="marca-estudio">nota de estudio</span>.</p>
+      <p class="cab-bajada">El Cap. 3 en español y, en la §5, lo del Cap. 6 que pide el temario: ${SECCIONES.length} secciones y ${PARTES.length} partes. Cada resultado numerado conserva el número del libro, y los del Cap. 6 lo dicen; lo que no es del libro va marcado como <span class="marca-estudio">nota de estudio</span>.</p>
     </header>
 
     ${SECCIONES.map(sec => `
     <section class="ix-sec">
       <div class="ix-panel">
         ${dibujo(sec.dibujo)}
-        <div class="ix-panel-pie"><span>§${sec.num}</span><span>Temas ${sec.temas.join(' · ')}</span></div>
+        <div class="ix-panel-pie"><span>§${sec.num}</span><span>${sec.temas.length ? 'Temas ' + sec.temas.join(' · ') : 'No entra en la I3'}</span></div>
       </div>
       <div class="ix-cuerpo">
-        <div class="etq">Sección ${sec.num}</div>
+        <div class="etq">Sección ${sec.num}${sec.cap ? ' · Cap. ' + sec.cap : ''}</div>
         <h2 class="ix-titulo">${mdInline(sec.titulo)}</h2>
         <div class="ix-bajada">${mdInline(sec.bajada)}</div>
         <div class="ix-resumen">${md(sec.resumen)}</div>
@@ -63,10 +64,10 @@ export function vistaMateria(host) {
 
 /* ------------------------------------------------------------ lector */
 
-/** Ejercicios que citan esta parte o algo que vive en ella. */
-function ejerciciosDe(p) {
+/** Ejercicios (del temario o de pruebas pasadas) que citan esta parte o algo que vive en ella. */
+function citanA(p, lista) {
   const ids = new Set([p.id, ...p.bloques.filter(b => b.id).map(b => b.id)]);
-  return EJERCICIOS.filter(e => (e.usa || []).some(u => ids.has(u)));
+  return lista.filter(e => (e.usa || []).some(u => ids.has(u)));
 }
 
 export function vistaParte(host, id, ancla) {
@@ -85,7 +86,8 @@ export function vistaParte(host, id, ancla) {
   const sec = p.seccion;
   const refs = citables(p);
   const figs = p.bloques.filter(b => b.t === 'fig');
-  const ejs = ejerciciosDe(p);
+  const ejs = citanA(p, EJERCICIOS);
+  const pps = citanA(p, PASADAS);
 
   host.innerHTML = `
   <div class="pagina lectura">
@@ -120,6 +122,18 @@ export function vistaParte(host, id, ancla) {
           <span class="parte-ej-n">${String(e.n).padStart(2, '0')}</span>
           <span class="parte-ej-t">${mdInline(e.titulo)}</span>
           <span class="parte-ej-tema">${e.tema}</span>
+        </a>`).join('')}
+      </div>
+    </section>` : ''}
+
+    ${pps.length ? `
+    <section class="parte-ejercicios">
+      <div class="etq">Problemas de pruebas pasadas que usan esta parte</div>
+      <div class="parte-ejercicios-lista">
+        ${pps.map(q => `<a class="parte-ej" href="#/pasadas/${q.id}">
+          <span class="parte-ej-n">${q.num}</span>
+          <span class="parte-ej-t">${mdInline(q.titulo)}</span>
+          <span class="parte-ej-tema">${siglaPasada(q)}</span>
         </a>`).join('')}
       </div>
     </section>` : ''}
